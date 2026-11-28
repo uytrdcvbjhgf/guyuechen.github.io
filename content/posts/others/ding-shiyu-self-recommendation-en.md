@@ -80,23 +80,35 @@ My core skills include **Java, Spring Boot, Kubernetes, Docker and Jenkins**, wi
 
 ## How I would contribute in a new department
 
-**Reliable systems and delivery.** I could apply my infrastructure experience to improving CI/CD workflows, platform operations, monitoring and issue response, beginning with the team&#39;s actual priorities rather than assuming that a particular technology must be adopted.
+### Overseas development with ATCP and ATCI
 
-**Practical automation.** I would look for repeated operational or support tasks where automation could reduce manual work. Any AI-assisted solution would need clear access boundaries, review points and a way to evaluate whether it helps.
+Ruiwen Zheng and her husband told me about working with overseas development centres such as ATCP in the Philippines and ATCI in India to help manage development costs.
 
-**Respectful, evidence-based collaboration.** When a request appears difficult or costly, I would first clarify its business objective, explain the constraints and offer alternatives. Technical disagreement should help the team and customer make a decision, rather than simply dismiss a request as unnecessary. I also intend to follow the team&#39;s review and change-management procedures and raise blockers promptly.
+I can lead technical development teams in English and have experience working overseas. I would welcome the responsibility of coordinating development with these centres in English. I would help lead the overseas team by clarifying responsibilities and deadlines, following progress and checking quality.
 
-**Willingness to build domain knowledge.** My payment experience gives me some familiarity with business-critical transaction systems, but I do not present myself as a securities or derivatives specialist. If assigned to a financial-services project, I would learn the relevant products, order lifecycle, operational rules and terminology alongside the code. I am open to discussing assignments that make good use of my platform background, while communicating where I need support.
+### Reliable systems and development infrastructure
 
-## Proposed first 90 days
+I could apply my experience in CI/CD, system operations, monitoring and issue response to the actual priorities of the team. I would begin by understanding what needs improvement and then choose a suitable approach.
 
-| Stage | Priorities | Evidence of progress |
-| --- | --- | --- |
-| Days 1–30 | Understand the business, architecture, operating rules and communication channels; agree on a bounded initial task | A system-and-business understanding note, an agreed task and acceptance criteria |
-| Days 31–60 | Complete the initial task, document decisions and issues, and seek feedback | An accepted deliverable and a short review of what worked and what needs improvement |
-| Days 61–90 | Take on similar work more consistently and propose one evidence-based improvement | Further delivery records, an improvement proposal and goals for the next stage |
+### Automating repeated work
 
-These are proposed milestones, to be adjusted with the manager according to project needs and the support available.
+I would look for repeated operational or support tasks that could be automated, start with small trials and evaluate the results before expanding them. Any AI-assisted solution would need clear access boundaries, review points and a way to evaluate whether it helps.
+
+## Areas I want to strengthen
+
+### Understanding customer needs and explaining technical choices
+
+I still need to develop my experience in clarifying customer requirements and explaining technical matters in an accessible way. I would learn from experienced colleagues how to understand the business objective, explain difficulties and costs, and present alternatives. By joining discussions and seeking feedback, I would work towards handling these conversations more independently. I would also learn the review and change-management procedures and raise problems early.
+
+### Business and domain knowledge
+
+I have experience developing payment features, but I am not a securities or derivatives specialist. If assigned to a financial-services project, I would learn the relevant products, order lifecycle, operational rules and terminology alongside the code. I am open to discussing assignments that make good use of my experience, while communicating where I need support.
+
+## Longer-term direction
+
+I hope to build a stable career in Japan through dependable delivery, stronger business understanding and steadily improving Japanese. Over time, I would like to take responsibility for a broader part of a platform or service and, when my performance and communication skills justify it, support other engineers as well.
+
+My immediate aim is to be someone the team can rely on: clear about what I know, willing to learn what I do not, and accountable for the work I accept. I would agree on the role, development goals and support arrangements with the department and review them through actual delivery and feedback.
 
 ## A concrete plan for learning Japanese
 
@@ -112,12 +124,6 @@ I propose to reserve **about seven hours per week**: one hour on each weekday an
 These are learning targets, not a guarantee of fluency or a fixed examination result. I would review the plan against my actual starting level. I would not equate a certificate with readiness to handle complex meetings or customer commitments in Japanese.
 
 While learning, I would use written confirmations, concise meeting notes and approved translation tools, and ask for help before a misunderstanding affects delivery. Confidential business information would only be handled through tools permitted by the company. I would seek guidance through the team&#39;s normal channels, rather than depending solely on the person who introduced me.
-
-## Longer-term direction
-
-I hope to build a stable career in Japan through dependable delivery, stronger business understanding and steadily improving Japanese. Over time, I would like to take responsibility for a broader part of a platform or service and, when my performance and communication skills justify it, support other engineers as well.
-
-My immediate aim is to be someone the team can rely on: clear about what I know, willing to learn what I do not, and accountable for the work I accept. I would agree on the role, development goals and support arrangements with the department and review them through actual delivery and feedback.
 
 Thank you for your time and consideration. I would welcome the opportunity to discuss how my experience could contribute to your team.
 
