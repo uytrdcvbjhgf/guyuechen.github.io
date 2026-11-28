@@ -20,9 +20,9 @@ render = 'always'
 publishResources = true
 +++
 
-<figure style="max-width:420px;margin:0 auto 1.25rem;">
+<figure style="width:100%;margin:0 0 1.25rem;">
   <a href="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" target="_blank" rel="noopener">
-    <img src="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" alt="青緑色のクラシックカーの横に立つ丁士玉" width="2448" height="3264" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;">
+    <img src="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" alt="青緑色のクラシックカーの横に立つ丁士玉" width="2448" height="3264" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center bottom;margin:0;border-radius:12px;">
   </a>
 </figure>
 
@@ -33,8 +33,8 @@ publishResources = true
 | 生年月日・年齢 | 1999 年 3 月 2 日生まれ・27.7 歳 |
 | 現在の居住地 | 日本・横浜市 |
 | 出生地 | 中国・新疆ウイグル自治区ウルムチ市 |
-| 英語 | 仕事で直接やり取りできます。海外で実際に働いた経験があります。 |
-| 日本語 | N3 相当（独学 1 年）。今後 2 年以内に、仕事で自由に会話し、自分の考えを伝えられるようになることが目標です。 |
+| 英語 | 業務コミュニケーション可／海外勤務経験あり |
+| 日本語 | N3 相当（独学 1 年）／目標：2 年以内に仕事で自由に会話・意思表現 |
 | メール | [dingshiyu39@gmail.com](mailto:dingshiyu39@gmail.com) |
 | 電話番号 | [+81 80-2578-4709](tel:+818025784709) |
 

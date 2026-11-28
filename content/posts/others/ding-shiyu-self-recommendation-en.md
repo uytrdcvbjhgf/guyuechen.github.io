@@ -20,9 +20,9 @@ render = 'always'
 publishResources = true
 +++
 
-<figure style="max-width:420px;margin:0 auto 1.25rem;">
+<figure style="width:100%;margin:0 0 1.25rem;">
   <a href="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" target="_blank" rel="noopener">
-    <img src="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" alt="Shiyu Ding beside a turquoise vintage car" width="2448" height="3264" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;">
+    <img src="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" alt="Shiyu Ding beside a turquoise vintage car" width="2448" height="3264" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center bottom;margin:0;border-radius:12px;">
   </a>
 </figure>
 
@@ -33,8 +33,8 @@ publishResources = true
 | Date of birth / age | 2 March 1999 · 27.7 years old |
 | Current residence | Yokohama, Japan |
 | Place of birth | Urumqi, Xinjiang Uyghur Autonomous Region, China |
-| English | Able to communicate directly at work, with practical experience working overseas. |
-| Japanese | Around JLPT N3 level after one year of self-study. My goal is to communicate freely and express my ideas at work within the next two years. |
+| English | Working proficiency; overseas work experience |
+| Japanese | JLPT N3 equivalent (1 year of self-study); goal: communicate freely and express ideas at work within 2 years |
 | Email | [dingshiyu39@gmail.com](mailto:dingshiyu39@gmail.com) |
 | Telephone | [+81 80-2578-4709](tel:+818025784709) |
 
