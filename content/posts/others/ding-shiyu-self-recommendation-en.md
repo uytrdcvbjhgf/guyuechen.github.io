@@ -20,6 +20,8 @@ render = 'always'
 publishResources = true
 +++
 
+<!-- Keep numeric apostrophe entities to prevent typographic substitution with the current font. -->
+
 <figure style="width:100%;margin:0 0 1.25rem;">
   <a href="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" target="_blank" rel="noopener">
     <img src="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" alt="Shiyu Ding beside a turquoise vintage car" width="2448" height="3264" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center bottom;margin:0;border-radius:12px;">
@@ -33,20 +35,20 @@ publishResources = true
 | Date of birth / age | 2 March 1999 · 27.7 years old |
 | Current residence | Yokohama, Japan |
 | Place of birth | Urumqi, Xinjiang Uyghur Autonomous Region, China |
-| English | Working proficiency; overseas work experience |
+| English | Able to lead technical development teams in English; overseas work experience |
 | Japanese | JLPT N3 equivalent (1 year of self-study); goal: communicate freely and express ideas at work within 2 years |
 | Email | [dingshiyu39@gmail.com](mailto:dingshiyu39@gmail.com) |
 | Telephone | [+81 80-2578-4709](tel:+818025784709) |
 
 [日本語版](https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-ja/)
 
-To Accenture’s DU Leads and Team Leads,
+To Accenture&#39;s DU Leads and Team Leads,
 
 My name is Shiyu Ding. I live in Yokohama and currently work as an infrastructure engineer at eBay Japan.
 
-**I started working for eBay in May 2024, but moved to Japan only in late 2025.** A decision by eBay Global’s US headquarters to adjust work locations led to this move. I have therefore lived in Japan for about a year. This was my first opportunity to live in Japan and get to know its everyday life and culture. I enjoy living here and would like to build a long-term career in Japan.
+**I started working for eBay in May 2024, but moved to Japan only in late 2025.** A decision by eBay Global&#39;s US headquarters to adjust work locations led to this move. I have therefore lived in Japan for about a year. This was my first opportunity to live in Japan and get to know its everyday life and culture. I enjoy living here and would like to build a long-term career in Japan.
 
-My friends, Ruiwen Zheng (鄭睿雯) and her husband, are a current and a former Accenture employee. They told me about the company’s areas of work and ways of working, which sparked my interest in joining Accenture. I would like to contribute as a member of a team, drawing on my existing experience while taking on new business challenges. I have prepared this letter so that the department and team leaders considering my application or a potential assignment can get to know me.
+My friends, Ruiwen Zheng (鄭睿雯) and her husband, are a current and a former Accenture employee. They told me about the company&#39;s areas of work and ways of working, which sparked my interest in joining Accenture. I would like to contribute as a member of a team, drawing on my existing experience while taking on new business challenges. I have prepared this letter so that the department and team leaders considering my application or a potential assignment can get to know me.
 
 In the following sections, I explain the work I have done, where I believe my strengths lie, and how I hope to apply that experience at Accenture. I also address my current limitations in Japanese: how I understand the concerns these may raise, and how I intend to improve through practical communication habits and sustained learning. Alongside this, I outline the direction I would like to take in my career and the contribution I hope to make to a team.
 
@@ -56,7 +58,7 @@ My Japanese is still developing. To explain my background and intentions accurat
 
 I earned a **Bachelor of Engineering from Beihang University (北京航空航天大学)**, studying from June 2018 to June 2022, with a major in **Computer Science and Technology (计算机科学与技术)**.
 
-For readers unfamiliar with the university, Beihang is an engineering-focused Chinese university that joined the national **Project 985** university development programme in 2001. Computer Science and Technology is a computing and engineering discipline directly relevant to software, systems and infrastructure work. The programme background is described in [Beihang’s official university overview](https://ev.buaa.edu.cn/).
+For readers unfamiliar with the university, Beihang is an engineering-focused Chinese university that joined the national **Project 985** university development programme in 2001. Computer Science and Technology is a computing and engineering discipline directly relevant to software, systems and infrastructure work. The programme background is described in [Beihang&#39;s official university overview](https://ev.buaa.edu.cn/).
 
 ## Experience I can bring to the team
 
@@ -78,11 +80,11 @@ My core skills include **Java, Spring Boot, Kubernetes, Docker and Jenkins**, wi
 
 ## How I would contribute in a new department
 
-**Reliable systems and delivery.** I could apply my infrastructure experience to improving CI/CD workflows, platform operations, monitoring and issue response, beginning with the team’s actual priorities rather than assuming that a particular technology must be adopted.
+**Reliable systems and delivery.** I could apply my infrastructure experience to improving CI/CD workflows, platform operations, monitoring and issue response, beginning with the team&#39;s actual priorities rather than assuming that a particular technology must be adopted.
 
 **Practical automation.** I would look for repeated operational or support tasks where automation could reduce manual work. Any AI-assisted solution would need clear access boundaries, review points and a way to evaluate whether it helps.
 
-**Respectful, evidence-based collaboration.** When a request appears difficult or costly, I would first clarify its business objective, explain the constraints and offer alternatives. Technical disagreement should help the team and customer make a decision, rather than simply dismiss a request as unnecessary. I also intend to follow the team’s review and change-management procedures and raise blockers promptly.
+**Respectful, evidence-based collaboration.** When a request appears difficult or costly, I would first clarify its business objective, explain the constraints and offer alternatives. Technical disagreement should help the team and customer make a decision, rather than simply dismiss a request as unnecessary. I also intend to follow the team&#39;s review and change-management procedures and raise blockers promptly.
 
 **Willingness to build domain knowledge.** My payment experience gives me some familiarity with business-critical transaction systems, but I do not present myself as a securities or derivatives specialist. If assigned to a financial-services project, I would learn the relevant products, order lifecycle, operational rules and terminology alongside the code. I am open to discussing assignments that make good use of my platform background, while communicating where I need support.
 
@@ -109,7 +111,7 @@ I propose to reserve **about seven hours per week**: one hour on each weekday an
 
 These are learning targets, not a guarantee of fluency or a fixed examination result. I would review the plan against my actual starting level. I would not equate a certificate with readiness to handle complex meetings or customer commitments in Japanese.
 
-While learning, I would use written confirmations, concise meeting notes and approved translation tools, and ask for help before a misunderstanding affects delivery. Confidential business information would only be handled through tools permitted by the company. I would seek guidance through the team’s normal channels, rather than depending solely on the person who introduced me.
+While learning, I would use written confirmations, concise meeting notes and approved translation tools, and ask for help before a misunderstanding affects delivery. Confidential business information would only be handled through tools permitted by the company. I would seek guidance through the team&#39;s normal channels, rather than depending solely on the person who introduced me.
 
 ## Longer-term direction
 
