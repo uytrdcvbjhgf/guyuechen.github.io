@@ -48,7 +48,7 @@ My Japanese is currently limited. I have therefore prepared English and Japanese
 
 I earned a **Bachelor of Engineering from Beihang University (北京航空航天大学)**, studying from June 2018 to June 2022, with a major in **Computer Science and Technology (计算机科学与技术)**.
 
-For readers unfamiliar with the university, Beihang is an engineering-focused Chinese university that joined the national **Project 985** university development programme in 2001. Computer Science and Technology is a computing and engineering discipline directly relevant to software, systems and infrastructure work. The programme background is described in [Beihang’s official university overview](https://www.buaa.edu.cn/xygk/jrbh.htm).
+For readers unfamiliar with the university, Beihang is an engineering-focused Chinese university that joined the national **Project 985** university development programme in 2001. Computer Science and Technology is a computing and engineering discipline directly relevant to software, systems and infrastructure work. The programme background is described in [Beihang’s official university overview](https://ev.buaa.edu.cn/).
 
 ## Experience I can bring to the team
 
