@@ -42,7 +42,7 @@ To Accenture’s DU Leads and Team Leads,
 
 My name is Shiyu Ding. I live in Yokohama and currently work as an infrastructure engineer at eBay Japan.
 
-**I started working for eBay Japan in May 2024, but moved to Japan only in late 2025.** A decision by eBay Global’s US headquarters to adjust work locations led to this move. I have therefore lived in Japan for about a year. This was my first opportunity to live in Japan and get to know its everyday life and culture. I enjoy living here and would like to build a long-term career in Japan.
+**I started working for eBay in May 2024, but moved to Japan only in late 2025.** A decision by eBay Global’s US headquarters to adjust work locations led to this move. I have therefore lived in Japan for about a year. This was my first opportunity to live in Japan and get to know its everyday life and culture. I enjoy living here and would like to build a long-term career in Japan.
 
 Conversations with my friends, Ruiwen Zheng (鄭睿文) and her husband, introduced me to the work and teams at Accenture and sparked my interest in joining the company. I would like to contribute as a member of a team, drawing on my existing experience while taking on new business challenges. I have prepared this letter so that the department and team leaders considering my application or a potential assignment can get to know me.
 
@@ -61,14 +61,14 @@ For readers unfamiliar with the university, Beihang is an engineering-focused Ch
 | Period | Role | Relevant work |
 | --- | --- | --- |
 | Late 2025–present | Infrastructure Engineer, eBay Japan — based in Japan | Continued with eBay Japan after relocating under a work-location adjustment by the US headquarters |
-| May 2024–before the move in late 2025 | Infrastructure Engineer, eBay Japan — before moving to Japan | Started working for eBay Japan; the work across both periods is described below |
+| May 2024–before the move in late 2025 | Infrastructure Engineer, eBay — before moving to Japan | Started working for eBay; the work across both periods is described below |
 | May 2023–May 2024 | Software Engineer, Huawei, Shanghai | Spring Boot backend for an enterprise distributed-storage management platform; issue triage and bug fixing |
 | July–November 2022 | Software Engineer, Shopee, Singapore | Development and maintenance of payment-product features on a checkout platform |
-| June 2021–January 2022 | Software Engineer Intern, Meituan, Beijing | Distributed-computing optimisation of an offline batch job, with a reported fivefold improvement |
+| June 2021–January 2022 | Software Engineer Intern, Meituan, Beijing | Achieved at least a fivefold performance improvement by optimising an offline batch job with distributed computing |
 
-These two entries divide my time at eBay Japan into the periods before and after moving to Japan. The work below covers the two periods together.
+*Note: The work below covers my time at eBay before and after moving to Japan.*
 
-At eBay Japan, I work on CI services supporting **more than 3,000 engineers**. My work includes developing domain-specific Kubernetes components for lifecycle management and traffic routing, collecting operational and efficiency metrics, building alerts and automated remediation, and improving upgrade and release workflows.
+At eBay, I work on CI services supporting **more than 3,000 engineers**. My work includes developing domain-specific Kubernetes components for lifecycle management and traffic routing, collecting operational and efficiency metrics, building alerts and automated remediation, and improving upgrade and release workflows.
 
 I also contribute to an **agent-native approach to engineering support**: Model Context Protocol (MCP) tools that expose CI, metrics and Kubernetes capabilities; a knowledge-extraction template for domain projects and systems; and a remote issue-triage agent that combines tools, documentation, skills and an orchestration workflow. These are areas I have worked on; I would assess their suitability for a new team before proposing that they be introduced there.
 
