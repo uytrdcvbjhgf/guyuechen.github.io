@@ -33,6 +33,8 @@ publishResources = true
 | Date of birth / age | 2 March 1999 · 27.7 years old |
 | Current residence | Yokohama, Japan |
 | Place of birth | Urumqi, Xinjiang Uyghur Autonomous Region, China |
+| English | Able to communicate directly at work, with practical experience working overseas. |
+| Japanese | Around JLPT N3 level after one year of self-study. My goal is to communicate freely and express my ideas at work within the next two years. |
 | Email | [dingshiyu39@gmail.com](mailto:dingshiyu39@gmail.com) |
 | Telephone | [+81 80-2578-4709](tel:+818025784709) |
 
@@ -44,11 +46,11 @@ My name is Shiyu Ding. I live in Yokohama and currently work as an infrastructur
 
 **I started working for eBay in May 2024, but moved to Japan only in late 2025.** A decision by eBay Global’s US headquarters to adjust work locations led to this move. I have therefore lived in Japan for about a year. This was my first opportunity to live in Japan and get to know its everyday life and culture. I enjoy living here and would like to build a long-term career in Japan.
 
-Conversations with my friends, Ruiwen Zheng (鄭睿文) and her husband, introduced me to the work and teams at Accenture and sparked my interest in joining the company. I would like to contribute as a member of a team, drawing on my existing experience while taking on new business challenges. I have prepared this letter so that the department and team leaders considering my application or a potential assignment can get to know me.
+My friends, Ruiwen Zheng (鄭睿雯) and her husband, are a current and a former Accenture employee. They told me about the company’s areas of work and ways of working, which sparked my interest in joining Accenture. I would like to contribute as a member of a team, drawing on my existing experience while taking on new business challenges. I have prepared this letter so that the department and team leaders considering my application or a potential assignment can get to know me.
 
 In the following sections, I explain the work I have done, where I believe my strengths lie, and how I hope to apply that experience at Accenture. I also address my current limitations in Japanese: how I understand the concerns these may raise, and how I intend to improve through practical communication habits and sustained learning. Alongside this, I outline the direction I would like to take in my career and the contribution I hope to make to a team.
 
-My Japanese is still developing. To explain my background and intentions accurately, I have prepared English and Japanese versions, **with AI assistance for the Japanese text. Its wording should not be taken as evidence of my current conversational proficiency.** For now, I would discuss my experience primarily in English and ask for clarification whenever needed. My aim is to keep learning so that I can increasingly explain my work and ideas in Japanese in my own words.
+My Japanese is still developing. To explain my background and intentions accurately, I have prepared English and Japanese versions. **I created the Japanese version together with AI.** **I cannot yet converse in Japanese as fluently as in my native language.** For now, I would discuss my experience primarily in English and ask for clarification whenever needed. My aim is to keep learning so that I can increasingly explain my work and ideas in Japanese in my own words.
 
 ## Education and engineering foundations
 
@@ -96,11 +98,11 @@ These are proposed milestones, to be adjusted with the manager according to proj
 
 ## A concrete plan for learning Japanese
 
-I propose to reserve **about seven hours per week**: one hour on each weekday and two hours across the weekend. The weekday hour would combine basic vocabulary and grammar, listening and shadowing, and expressions drawn from everyday work. I would select one main beginner course and add regular speaking practice, rather than continually switching materials.
+I propose to reserve **about seven hours per week**: one hour on each weekday and two hours across the weekend. The weekday hour would combine vocabulary and grammar review, listening and shadowing, and expressions drawn from everyday work. I would select one main course appropriate for my current level and add regular speaking practice, rather than continually switching materials.
 
 | Stage | Focus | Practical check |
 | --- | --- | --- |
-| Weeks 1–4 | Kana, basic sentence patterns, dates and numbers; introductions and asking for clarification | Prepare a short self-introduction and practise asking someone to repeat or confirm an instruction |
+| Weeks 1–4 | Review N3 vocabulary and grammar; practise listening, work introductions and asking for clarification | Prepare a short self-introduction and practise asking someone to repeat or confirm an instruction |
 | Weeks 5–8 | Task, progress, deadline and issue vocabulary | Give a prepared 1–3 minute update and write a clear confirmation of a task and its deadline |
 | Weeks 9–12 | Explaining familiar problems and restating simple instructions | Give a prepared update on familiar work, identify what I did not understand and confirm it with the other person |
 | Months 4–6 | Apply the language to repeated work situations and reduce reliance on assistance where possible | Review recordings, short written updates and feedback; adjust the next learning targets |
