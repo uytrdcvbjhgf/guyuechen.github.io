@@ -1,11 +1,11 @@
 +++
-title = 'Shiyu Ding — Self-Introduction and Work Plan'
+title = 'Letter of Interest to Accenture'
 date = 2026-11-28T20:33:23+09:00
 draft = false
 categories = ['diary']
 tags = ['diary']
 author = 'Shiyu Ding'
-description = 'Engineering background, proposed contribution and Japanese-learning plan for a department leader.'
+description = 'A letter to Accenture outlining my engineering experience, potential contributions and approach to strengthening Japanese communication.'
 robotsNoIndex = true
 searchHidden = true
 ShowPostNavLinks = false
@@ -38,11 +38,15 @@ publishResources = true
 
 [日本語版](https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-ja/)
 
-Dear Department Leader,
+To Accenture’s Department and Team Leaders,
 
-Thank you for considering my application. I am an infrastructure and platform engineer currently working at eBay Japan. I would like to explain the experience I could bring to your team, the areas I still need to develop, and how I propose to approach the role.
+My name is Shiyu Ding. I live in Yokohama and currently work as an infrastructure engineer at eBay Japan. My time living in Japan is still relatively short, but I have grown attached to the country and would like to make it an important base for my future career, working here with a long-term perspective.
 
-My Japanese is currently limited. I have therefore prepared English and Japanese versions of this introduction, with AI assistance. The Japanese text should not be taken as evidence of my present conversational proficiency. I am interested in learning Japanese and would like to use this introduction as a starting point for learning to explain my own work in the language. For now, I am prepared to discuss my technical experience in English and to clarify anything that is unclear.
+Conversations with my friends, Ruiwen Zheng (鄭睿文) and her husband, introduced me to the work and teams at Accenture and sparked my interest in joining the company. I would like to contribute as a member of a team, drawing on my existing experience while taking on new business challenges. I have prepared this letter so that the department and team leaders considering my application or a potential assignment can get to know me.
+
+In the following sections, I explain the work I have done, where I believe my strengths lie, and how I hope to apply that experience at Accenture. I also address my current limitations in Japanese: how I understand the concerns these may raise, and how I intend to improve through practical communication habits and sustained learning. Alongside this, I outline the direction I would like to take in my career and the contribution I hope to make to a team.
+
+My Japanese is still developing. To explain my background and intentions accurately, I have prepared English and Japanese versions, **with AI assistance for the Japanese text. Its wording should not be taken as evidence of my current conversational proficiency.** For now, I would discuss my experience primarily in English and ask for clarification whenever needed. My aim is to keep learning so that I can increasingly explain my work and ideas in Japanese in my own words.
 
 ## Education and engineering foundations
 
