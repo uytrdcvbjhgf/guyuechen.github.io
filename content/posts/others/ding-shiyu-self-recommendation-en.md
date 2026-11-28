@@ -80,29 +80,19 @@ My core skills include **Java, Spring Boot, Kubernetes, Docker and Jenkins**, wi
 
 ## How I would contribute in a new department
 
-### Overseas development with ATCP and ATCI
-
-Ruiwen Zheng and her husband told me about working with overseas development centres such as ATCP in the Philippines and ATCI in India to help manage development costs.
+**Overseas development with ATCP and ATCI.** Ruiwen Zheng and her husband told me about working with overseas development centres such as ATCP in the Philippines and ATCI in India to help manage development costs.
 
 I can lead technical development teams in English and have experience working overseas. I would welcome the responsibility of coordinating development with these centres in English. I would help lead the overseas team by clarifying responsibilities and deadlines, following progress and checking quality.
 
-### Reliable systems and development infrastructure
+**Reliable systems and development infrastructure.** I could apply my experience in CI/CD, system operations, monitoring and issue response to the actual priorities of the team. I would begin by understanding what needs improvement and then choose a suitable approach.
 
-I could apply my experience in CI/CD, system operations, monitoring and issue response to the actual priorities of the team. I would begin by understanding what needs improvement and then choose a suitable approach.
-
-### Automating repeated work
-
-I would look for repeated operational or support tasks that could be automated, start with small trials and evaluate the results before expanding them. Any AI-assisted solution would need clear access boundaries, review points and a way to evaluate whether it helps.
+**Automating repeated work.** I would look for repeated operational or support tasks that could be automated, start with small trials and evaluate the results before expanding them. Any AI-assisted solution would need clear access boundaries, review points and a way to evaluate whether it helps.
 
 ## Areas I want to strengthen
 
-### Understanding customer needs and explaining technical choices
+**Understanding customer needs and explaining technical choices.** I still need to develop my experience in clarifying customer requirements and explaining technical matters in an accessible way. I would learn from experienced colleagues how to understand the business objective, explain difficulties and costs, and present alternatives. By joining discussions and seeking feedback, I would work towards handling these conversations more independently. I would also learn the review and change-management procedures and raise problems early.
 
-I still need to develop my experience in clarifying customer requirements and explaining technical matters in an accessible way. I would learn from experienced colleagues how to understand the business objective, explain difficulties and costs, and present alternatives. By joining discussions and seeking feedback, I would work towards handling these conversations more independently. I would also learn the review and change-management procedures and raise problems early.
-
-### Business and domain knowledge
-
-I have experience developing payment features, but I am not a securities or derivatives specialist. If assigned to a financial-services project, I would learn the relevant products, order lifecycle, operational rules and terminology alongside the code. I am open to discussing assignments that make good use of my experience, while communicating where I need support.
+**Business and domain knowledge.** I have experience developing payment features, but I am not a securities or derivatives specialist. If assigned to a financial-services project, I would learn the relevant products, order lifecycle, operational rules and terminology alongside the code. I am open to discussing assignments that make good use of my experience, while communicating where I need support.
 
 ## Longer-term direction
 
@@ -110,23 +100,12 @@ I hope to build a stable career in Japan through dependable delivery, stronger b
 
 My immediate aim is to be someone the team can rely on: clear about what I know, willing to learn what I do not, and accountable for the work I accept. I would agree on the role, development goals and support arrangements with the department and review them through actual delivery and feedback.
 
-## A concrete plan for learning Japanese
+## Japanese communication: goal and approach
 
-I propose to reserve **about seven hours per week**: one hour on each weekday and two hours across the weekend. The weekday hour would combine vocabulary and grammar review, listening and shadowing, and expressions drawn from everyday work. I would select one main course appropriate for my current level and add regular speaking practice, rather than continually switching materials.
+After about a year of self-study, my Japanese is around JLPT N3 level. My goal is to **communicate freely and express my ideas at work within the next two years**.
 
-| Stage | Focus | Practical check |
-| --- | --- | --- |
-| Weeks 1–4 | Review N3 vocabulary and grammar; practise listening, work introductions and asking for clarification | Prepare a short self-introduction and practise asking someone to repeat or confirm an instruction |
-| Weeks 5–8 | Task, progress, deadline and issue vocabulary | Give a prepared 1–3 minute update and write a clear confirmation of a task and its deadline |
-| Weeks 9–12 | Explaining familiar problems and restating simple instructions | Give a prepared update on familiar work, identify what I did not understand and confirm it with the other person |
-| Months 4–6 | Apply the language to repeated work situations and reduce reliance on assistance where possible | Review recordings, short written updates and feedback; adjust the next learning targets |
-
-These are learning targets, not a guarantee of fluency or a fixed examination result. I would review the plan against my actual starting level. I would not equate a certificate with readiness to handle complex meetings or customer commitments in Japanese.
-
-While learning, I would use written confirmations, concise meeting notes and approved translation tools, and ask for help before a misunderstanding affects delivery. Confidential business information would only be handled through tools permitted by the company. I would seek guidance through the team&#39;s normal channels, rather than depending solely on the person who introduced me.
+I would start by using Japanese for work updates and confirmations, then gradually handle more situations independently. While learning, I would also use English and company-approved translation tools, checking anything I do not understand before proceeding.
 
 Thank you for your time and consideration. I would welcome the opportunity to discuss how my experience could contribute to your team.
 
 **Shiyu Ding**
-
-*Initial discussion draft, November 2026. The work and learning plans are proposals to be refined with the department.*
