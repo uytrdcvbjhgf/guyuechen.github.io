@@ -1,0 +1,113 @@
++++
+title = 'Shiyu Ding — Self-Introduction and Work Plan'
+date = 2026-11-28T20:33:23+09:00
+draft = false
+categories = ['diary']
+tags = ['diary']
+author = 'Shiyu Ding'
+description = 'Engineering background, proposed contribution and Japanese-learning plan for a department leader.'
+robotsNoIndex = true
+searchHidden = true
+ShowPostNavLinks = false
+ShowToc = false
+hideMeta = true
+gallery_asset_commit = '034efdde0e702b0ceca0f4ccafad4166476bbcdc'
+comments = false
+
+[_build]
+list = 'never'
+render = 'always'
+publishResources = true
++++
+
+<figure style="max-width:420px;margin:0 auto 1.25rem;">
+  <a href="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" target="_blank" rel="noopener">
+    <img src="https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/profiles/2026-11-28-ding-shiyu/profile.jpg" alt="Shiyu Ding beside a turquoise vintage car" width="2448" height="3264" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;">
+  </a>
+</figure>
+
+**Shiyu Ding · 丁士玉**
+
+| Profile | Details |
+| --- | --- |
+| Date of birth / age | 2 March 1999 · 27 years old as of November 2026 |
+| Current residence | Yokohama, Japan |
+| Place of birth | Urumqi, Xinjiang Uyghur Autonomous Region, China |
+| Email | [dingshiyu39@gmail.com](mailto:dingshiyu39@gmail.com) |
+| Telephone | [+81 80-2578-4709](tel:+818025784709) |
+
+[日本語版](https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-ja/)
+
+Dear Department Leader,
+
+Thank you for considering my application. I am an infrastructure and platform engineer currently working at eBay Japan. I would like to explain the experience I could bring to your team, the areas I still need to develop, and how I propose to approach the role.
+
+My Japanese is currently limited. I have therefore prepared English and Japanese versions of this introduction, with AI assistance. The Japanese text should not be taken as evidence of my present conversational proficiency. I am interested in learning Japanese and would like to use this introduction as a starting point for learning to explain my own work in the language. For now, I am prepared to discuss my technical experience in English and to clarify anything that is unclear.
+
+## Education and engineering foundations
+
+I earned a **Bachelor of Engineering from Beihang University (北京航空航天大学)**, studying from June 2018 to June 2022, with a major in **Computer Science and Technology (计算机科学与技术)**.
+
+For readers unfamiliar with the university, Beihang is an engineering-focused Chinese university that joined the national **Project 985** university development programme in 2001. Computer Science and Technology is a computing and engineering discipline directly relevant to software, systems and infrastructure work. The programme background is described in [Beihang’s official university overview](https://www.buaa.edu.cn/xygk/jrbh.htm).
+
+## Experience I can bring to the team
+
+| Period | Role | Relevant work |
+| --- | --- | --- |
+| May 2024–present | Infrastructure Engineer, eBay Japan | CI/CD infrastructure, Kubernetes components, monitoring, automated recovery and agent-assisted engineering tools |
+| May 2023–May 2024 | Software Engineer, Huawei, Shanghai | Spring Boot backend for an enterprise distributed-storage management platform; issue triage and bug fixing |
+| July–November 2022 | Software Engineer, Shopee, Singapore | Development and maintenance of payment-product features on a checkout platform |
+| June 2021–January 2022 | Software Engineer Intern, Meituan, Beijing | Distributed-computing optimisation of an offline batch job, with a reported fivefold improvement |
+
+At eBay Japan, I work on CI services supporting **more than 3,000 engineers**. My work includes developing domain-specific Kubernetes components for lifecycle management and traffic routing, collecting operational and efficiency metrics, building alerts and automated remediation, and improving upgrade and release workflows.
+
+I also contribute to an **agent-native approach to engineering support**: Model Context Protocol (MCP) tools that expose CI, metrics and Kubernetes capabilities; a knowledge-extraction template for domain projects and systems; and a remote issue-triage agent that combines tools, documentation, skills and an orchestration workflow. These are areas I have worked on; I would assess their suitability for a new team before proposing that they be introduced there.
+
+My core skills include **Java, Spring Boot, Kubernetes, Docker and Jenkins**, with Python, Shell and Groovy for supporting work. I have also used Elasticsearch, Oracle and MySQL, and have familiarity with JavaScript, Vue, React, Redis and testing tools. I would be happy to explain the scope of my own contribution to each project during an interview.
+
+## How I would contribute in a new department
+
+**Reliable systems and delivery.** I could apply my infrastructure experience to improving CI/CD workflows, platform operations, monitoring and issue response, beginning with the team’s actual priorities rather than assuming that a particular technology must be adopted.
+
+**Practical automation.** I would look for repeated operational or support tasks where automation could reduce manual work. Any AI-assisted solution would need clear access boundaries, review points and a way to evaluate whether it helps.
+
+**Respectful, evidence-based collaboration.** When a request appears difficult or costly, I would first clarify its business objective, explain the constraints and offer alternatives. Technical disagreement should help the team and customer make a decision, rather than simply dismiss a request as unnecessary. I also intend to follow the team’s review and change-management procedures and raise blockers promptly.
+
+**Willingness to build domain knowledge.** My payment experience gives me some familiarity with business-critical transaction systems, but I do not present myself as a securities or derivatives specialist. If assigned to a financial-services project, I would learn the relevant products, order lifecycle, operational rules and terminology alongside the code. I am open to discussing assignments that make good use of my platform background, while communicating where I need support.
+
+## Proposed first 90 days
+
+| Stage | Priorities | Evidence of progress |
+| --- | --- | --- |
+| Days 1–30 | Understand the business, architecture, operating rules and communication channels; agree on a bounded initial task | A system-and-business understanding note, an agreed task and acceptance criteria |
+| Days 31–60 | Complete the initial task, document decisions and issues, and seek feedback | An accepted deliverable and a short review of what worked and what needs improvement |
+| Days 61–90 | Take on similar work more consistently and propose one evidence-based improvement | Further delivery records, an improvement proposal and goals for the next stage |
+
+These are proposed milestones, to be adjusted with the manager according to project needs and the support available.
+
+## A concrete plan for learning Japanese
+
+I propose to reserve **about seven hours per week**: one hour on each weekday and two hours across the weekend. The weekday hour would combine basic vocabulary and grammar, listening and shadowing, and expressions drawn from everyday work. I would select one main beginner course and add regular speaking practice, rather than continually switching materials.
+
+| Stage | Focus | Practical check |
+| --- | --- | --- |
+| Weeks 1–4 | Kana, basic sentence patterns, dates and numbers; introductions and asking for clarification | Prepare a short self-introduction and practise asking someone to repeat or confirm an instruction |
+| Weeks 5–8 | Task, progress, deadline and issue vocabulary | Give a prepared 1–3 minute update and write a clear confirmation of a task and its deadline |
+| Weeks 9–12 | Explaining familiar problems and restating simple instructions | Give a prepared update on familiar work, identify what I did not understand and confirm it with the other person |
+| Months 4–6 | Apply the language to repeated work situations and reduce reliance on assistance where possible | Review recordings, short written updates and feedback; adjust the next learning targets |
+
+These are learning targets, not a guarantee of fluency or a fixed examination result. I would review the plan against my actual starting level. I would not equate a certificate with readiness to handle complex meetings or customer commitments in Japanese.
+
+While learning, I would use written confirmations, concise meeting notes and approved translation tools, and ask for help before a misunderstanding affects delivery. Confidential business information would only be handled through tools permitted by the company. I would seek guidance through the team’s normal channels, rather than depending solely on the person who introduced me.
+
+## Longer-term direction
+
+I hope to build a stable career in Japan through dependable delivery, stronger business understanding and steadily improving Japanese. Over time, I would like to take responsibility for a broader part of a platform or service and, when my performance and communication skills justify it, support other engineers as well.
+
+My immediate aim is to be someone the team can rely on: clear about what I know, willing to learn what I do not, and accountable for the work I accept. I would agree on the role, development goals and support arrangements with the department and review them through actual delivery and feedback.
+
+Thank you for your time and consideration. I would welcome the opportunity to discuss how my experience could contribute to your team.
+
+**Shiyu Ding**
+
+*Initial discussion draft, November 2026. The work and learning plans are proposals to be refined with the department.*
