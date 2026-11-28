@@ -108,4 +108,16 @@ I would start by using Japanese for work updates and confirmations, then gradual
 
 Thank you for your time and consideration. I would welcome the opportunity to discuss how my experience could contribute to your team.
 
-**Shiyu Ding**
+<style media="print">
+.header, .footer, .post-footer, .top-link, #top-link { display: none !important; }
+.main { min-height: 0 !important; padding-bottom: 0 !important; }
+</style>
+
+<div style="break-inside:avoid;page-break-inside:avoid;">
+  <p><strong>Shiyu Ding</strong></p>
+  <p style="font-size:0.85em;line-height:1.6;margin:0;">
+    <strong>More info →</strong><br>
+    <a href="https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-en/" style="overflow-wrap:anywhere;word-break:break-word;">https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-en/</a><br>
+    (With thanks to a friend and former Accenture employee for hosting this letter on their personal website.)
+  </p>
+</div>

@@ -106,4 +106,16 @@ eBay では、**3,000 人以上のエンジニアが使うCIサービス** の�
 
 読んでいただき、ありがとうございます。これまでの経験をチームでどう使えるか、直接お話しする機会があればうれしいです。
 
-**丁士玉（テイ シギョク）**
+<style media="print">
+.header, .footer, .post-footer, .top-link, #top-link { display: none !important; }
+.main { min-height: 0 !important; padding-bottom: 0 !important; }
+</style>
+
+<div style="break-inside:avoid;page-break-inside:avoid;">
+  <p><strong>丁士玉（テイ シギョク）</strong></p>
+  <p style="font-size:0.85em;line-height:1.6;margin:0;">
+    <strong>More info →</strong><br>
+    <a href="https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-ja/" style="overflow-wrap:anywhere;word-break:break-word;">https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-ja/</a><br>
+    （元アクセンチュア社員の友人の個人サイトです。掲載への協力に感謝します。）
+  </p>
+</div>
