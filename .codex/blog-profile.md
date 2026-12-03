@@ -31,3 +31,4 @@ Collaboration preference:
 - preserve the author's voice and existing structure when revising
 - make focused edits unless the user asks for a larger rewrite
 - keep generated content publishable as Markdown
+- schedule technical self-study on workdays only, with one technology per day; leave weekends free
