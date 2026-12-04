@@ -4,7 +4,7 @@ date = 2026-12-04T08:30:27+09:00
 draft = false
 categories = ['automation']
 tags = ['perl', 'automation']
-description = '从 Perl 与 Raku 的历史、ksh 调用链和 Spring Batch 选型比较出发，学习旧脚本的阅读调试、核心语法及可运行的简易批处理，并通过问答回顾关键知识。'
+description = '从 Perl 与 Raku 的历史、ksh 调用链和 Spring Batch 选型比较出发，学习旧脚本的阅读调试、核心语法及可运行的简易批处理。'
 +++
 
 在一些 UNIX 项目里，批处理的入口是一份 `.ksh` 文件：它准备路径、调用 `.pl` 子脚本处理数据，然后读取退出码。返回 `0` 就继续，返回非零值就记录日志并终止。Perl 子脚本可能只负责文件整形、字段校验，或者调用接口发送短信、邮件。
@@ -85,7 +85,32 @@ Java 可以完成文件解析、正则处理、HTTP 调用、邮件和短信接�
 | 启动方式与程序交付 | `perl task.pl`、`java -jar task.jar` | 如何启动一个程序；具体 JAR 是否可直接启动取决于打包方式 |
 | 批处理框架 | Spring Batch | 如何组织作业和步骤、记录执行状态、管理事务与恢复等 |
 
-**一个普通 Java JAR 并不自动具有 Spring Batch 的任务管理能力。** Spring Batch 也不是调度器：cron、企业调度器或 `.ksh` 仍可以在约定时间启动它。因此，采用 Spring Batch 后，外层仍有 `.ksh` 并不矛盾。
+普通 Java JAR 提供程序的交付与启动方式，采用 Spring Batch 后，程序内部才有相应的 Job、Step 和执行管理机制。至于哪一天、什么时间、前一个任务结束后要不要启动这个程序，则通常由外部调度系统安排。
+
+### JP1/AJS、ksh 与 Spring Batch 怎样协作
+
+在日本的企业系统里，可以见到 **JP1/AJS → ksh → Java JAR → Spring Batch Job／Step** 这样的调用链。JP1 是日立的系统运维管理产品体系，其中负责作业调度的产品是 **JP1/Automatic Job Management System 3（JP1/AJS3）**。它常见于日本项目，但并不是只能在日本使用的系统。
+
+以“接收文件 → 转换数据 → 写入数据库 → 生成报表”为例，职责可以这样分配：
+
+| 层次 | 负责什么 | 在这个例子中做什么 |
+| --- | --- | --- |
+| JP1/AJS 的作业网络（ジョブネット） | 执行日历、启动条件、作业间的先后依赖、执行监视和异常后的操作 | 安排日终作业，在接收任务完成后启动转换任务，监视后续任务是否结束 |
+| 执行主机上的 `.ksh` | 准备环境变量、目录、日志与参数，启动程序，取得并返回进程退出码 | 设置处理日期、输入路径与 Java 参数，执行 `java -jar ...`，将结果传回调度系统 |
+| Java／JVM 与 Spring Batch | JVM 运行应用；框架组织应用内的 Job、Step、读写、事务和执行状态 | 校验文件、分批写入数据库，并按配置记录处理状态与恢复点 |
+| 具体业务代码 | 实现字段转换、校验、汇总和外部接口调用 | 决定一条记录是否合法、怎样转成目标格式 |
+
+在常见的 JP1/AJS 管理端与执行代理部署中，管理端安排作业，执行代理在目标主机上启动指定的脚本或命令。因此，JP1 不需要理解 JAR 内部每一行 Java；它管理作业之间的关系，应用负责本次作业内部的处理。
+
+**JP1 的作业网络与 Spring Batch 的 Step 流程可以同时存在。** 前者可以连接多个程序、主机和不同技术栈；后者组织一个批处理应用内部的步骤。一份 JP1 作业可以启动包含多个 Step 的 Spring Batch Job，不要求两边的步骤一一对应。
+
+如果原有链路是 **JP1/AJS → ksh → Perl**，将其中的转换程序改成 Spring Batch JAR 后，外层调度定义与 shell 的调用接口往往仍然保留。这也是现代 Java 批处理与传统 shell 同时出现在项目中的原因。
+
+结果还要沿调用链返回：**Job 结果 → Java 进程退出码 → ksh 退出码 → JP1 的结束状态判定。** shell 应及时保存子进程状态，并按约定返回；JP1 如何区分正常、警告或异常结束，要核对该作业的判定规则，不能把“所有非零值必定都由 JP1 判成同一种异常”当作固定规则。
+
+调度器重新执行整份 shell，与 Spring Batch 按检查点恢复，是两个层次的动作。重新启动时使用什么 Job 参数、是否对应原来的 JobInstance、已经写入或发送的结果怎样处理，都需要应用与运维约定。调度器发起了重跑，并不代表应用自动具备正确的恢复语义。
+
+最后，JP1 启动作业时的用户、`PATH`、工作目录和环境变量，也可能与开发者登录后手工运行时不同。结合测试应验证完整的调度调用链，不能只检查手动执行 `java -jar` 或 `perl` 是否成功。
 
 ### 从同一个任务的需求出发比较
 
@@ -130,6 +155,33 @@ Spring Batch 的 Job／Step 状态、框架中的 `ExitStatus`，以及 `.ksh` �
 
 先记住这三个进程接口：标准输出传正常结果或运行摘要；标准错误传诊断日志；退出码告诉调用者这次执行是否成功。日志写着“已发送请求”，也未必等于短信或邮件已送达，仍要看接口返回及实际业务约定。
 
+### Linux 上“直接运行”为什么仍需要解释器
+
+**普通 Perl 5 源脚本在 Linux、UNIX 和 Windows 上运行，都需要 Perl 解释器。** 有些 Linux 环境已经装好了 Perl，因此使用者不必再安装；但精简系统或容器也可能没有它，不能把“以前直接运行过”理解为操作系统原生认识 Perl 语法。
+
+直接输入 `perl task.pl` 时，是 `perl` 程序读取并执行脚本。若输入的是 `./task.pl`，Linux 和常见 UNIX 系统通常根据脚本第一行的 **shebang（`#!`）** 找到解释器。可以用下面的小程序验证，保存为 `hello.pl`：
+
+```perl
+#!/usr/bin/env perl
+use strict;
+use warnings;
+print "Perl $^V\n";
+```
+
+在 Bash 中运行：
+
+```bash
+command -v perl
+perl -v
+perl hello.pl
+chmod u+x hello.pl
+./hello.pl
+```
+
+`perl hello.pl` 显式指定解释器，不要求脚本具有可执行权限。`./hello.pl` 则需要可执行权限，以及有效的 `#!` 行；示例中的 `/usr/bin/env perl` 根据 `PATH` 查找 Perl，受控环境也可以使用已确认的解释器绝对路径。两种启动方式最终都运行了 Perl 解释器。
+
+Perl 会先进行编译阶段，再执行代码，通常无需像 Java 那样先交付一个单独构建的 JAR。这是“无需手工预编译交付”和“无需解释器”之间的区别。能够在服务器上直接使用 `perl -d` 调试，同样说明那里已有 Perl 运行环境。
+
 ### 确认解释器和依赖
 
 先查看自己实际使用的环境：
@@ -157,7 +209,125 @@ perl -I./local/lib/perl5 -MText::CSV -e 'print "$Text::CSV::VERSION\n"'
 
 `-I` 把指定目录加入模块搜索路径 `@INC`。`Text::CSV` 可以选择可用的后端；本文实际验证使用 **Linux、Perl 5.40.1、Text::CSV 2.06 和 Text::CSV_PP 后端**。后文主要采用常见 Perl 5 语法，使用了 Perl 5.10 起支持的 `//`，没有采用较新的函数签名语法。
 
-下方命令示例使用 Bash。Windows 上可以直接通过 `perl summarize.pl ...` 调用脚本；重定向、退出码读取等操作则要按所用终端调整。在旧代码环境里，先核对版本和依赖，再决定采用哪种写法。
+本文标注 `bash` 的命令应在 Bash 中执行，标注 `powershell` 的命令则用于 Windows PowerShell／PowerShell。不要把 shell 的 `$?`、PowerShell 的 `$LASTEXITCODE` 或环境变量设置写法直接混用。
+
+### 在 Windows 上配置本地开发与调试环境
+
+“Windows 开发与 UT，Linux 结合测试与生产”是一种常见分工，不过 Linux 也可以作为开发环境。关键是本地验证之后，交付物能在目标解释器、依赖与操作系统约定下正确工作。
+
+可以根据任务选择两条路线：
+
+| 路线 | 怎样使用 | 适合先验证什么 |
+| --- | --- | --- |
+| Windows 原生 Perl | 安装 [Strawberry Perl](https://strawberryperl.com/)，用 VS Code 等编辑器编写，在 PowerShell 中执行 `perl` | 纯 Perl 的字段校验、数据转换、模块与单元测试 |
+| Windows ＋ WSL 2 | 在 Windows 上运行 Linux 发行版，用其中的 Perl、ksh 和模块；也可用 VS Code 的 WSL 连接编辑 | 包含 `.ksh`、Linux 命令、权限和路径约定的调用链 |
+
+**原生 Windows 路线。** Strawberry Perl 提供解释器及相关开发工具。按项目要求选择合适版本，安装后重新打开终端，先确认实际调用的程序；有多个 Perl 时，尤其不要把不同安装的模块混在一起：
+
+```powershell
+Get-Command perl
+where.exe perl
+perl -v
+perl -V
+cpan Text::CSV
+perl -MText::CSV -e 'print $Text::CSV::VERSION'
+```
+
+如果 `perl` 没有找到，先检查安装目录是否加入 `PATH`。上面用 `cpan` 将依赖安装到当前解释器对应的环境；项目需要隔离依赖时，可使用前面的本地模块目录方式。不要把 Windows 中安装好的二进制模块目录直接复制到 Linux：含 XS／本机库的模块应为目标操作系统和 Perl 构建单独安装。
+
+用编辑器保存 UTF-8 源码；面向 Linux 的脚本，特别是带 shebang 的文件，使用 LF 换行。将后文的 `summarize.pl` 和样例 `records.csv` 放到工作目录后，可以在 PowerShell 中检查编译、运行与调试：
+
+```powershell
+perl -c .\summarize.pl
+perl .\summarize.pl --input .\records.csv --output .\summary.csv
+$batchExit = $LASTEXITCODE
+Write-Output "exit=$batchExit"
+Get-Content -Encoding utf8 .\summary.csv
+perl -d .\summarize.pl --input .\records.csv --output .\summary.csv
+```
+
+`$LASTEXITCODE` 是刚结束的外部程序的整数退出码；PowerShell 的 `$?` 是布尔成功状态，不等于 Bash／ksh 的数值 `$?`。终端里的 `perl -d` 可以直接使用，不需要先配置某个 IDE 插件；后面介绍的单步、断点和变量查看方式同样适用。
+
+**WSL 2 路线。** 如果需要连同 `.ksh` 一起调试，WSL 2 更接近 Linux 的使用方式。符合微软要求的 Windows 版本，可以在管理员 PowerShell 中按官方指引安装，并在需要时重启：
+
+```powershell
+wsl --install
+wsl -l -v
+```
+
+进入所安装发行版的终端后，确认其中的 `perl -v` 和 `ksh`，缺少时使用该发行版的包管理器安装，再按本文的 Bash／ksh 示例操作。这里运行的是 **Linux 环境中的 Perl**，不是 Windows 的 `perl.exe`；依赖也应安装在该 Linux 环境里。WSL 并不保证与生产发行版、版本和配置完全一致，项目已有标准 Linux 开发环境时应优先对齐。
+
+### 用 Test::More 做本地单元测试
+
+先把规则变成可独立调用的函数，再用固定输入检查返回值，比每次手工修改整份文件更容易复现问题。以数量范围 `0` 到 `999999999` 的校验为例，建立下面的目录：
+
+```text
+perl-batch/
+  lib/Batch/Quantity.pm
+  t/quantity.t
+  summarize.pl
+  records.csv
+```
+
+将数量规则写入 `lib/Batch/Quantity.pm`：
+
+```perl
+package Batch::Quantity;
+use strict;
+use warnings;
+use Exporter 'import';
+our @EXPORT_OK = qw(valid_quantity);
+
+sub valid_quantity {
+    my ($value) = @_;
+    return 0 unless defined $value;
+    return $value =~ /\A(?:0|[1-9][0-9]{0,8})\z/ ? 1 : 0;
+}
+
+1;
+```
+
+再将测试保存为 `t/quantity.t`。`Test::More` 和运行测试的 `prove` 在常见完整 Perl 发行版中已提供；若项目使用裁剪环境，先确认它们可用：
+
+```perl
+use strict;
+use warnings;
+use Test::More;
+use Batch::Quantity qw(valid_quantity);
+
+for my $value ('0', '1', '999999999') {
+    ok(valid_quantity($value), "accept $value");
+}
+for my $value ('', '-1', '1.5', '01', '1000000000', "2\n") {
+    ok(!valid_quantity($value), "reject [$value]");
+}
+ok(!valid_quantity(undef), 'reject undefined');
+done_testing();
+```
+
+在项目根目录运行；下面两条命令既可用于 PowerShell，也可用于 Linux 终端：
+
+```text
+perl -Ilib t/quantity.t
+prove -lvr t
+```
+
+第一条直接运行这份测试；第二条用 `prove` 组织测试，`-l` 把 `lib` 加入模块搜索路径，`-v` 显示详细结果，`-r` 递归查找目录中的测试。预期全部 10 项断言通过；失败时测试进程会返回非零值。在 PowerShell 中，可紧接着用 `$LASTEXITCODE` 核对结果。
+
+这里示范了从规则中抽出模块并做 UT 的组织方式；后文完整的 `summarize.pl` 仍保持可独立运行的单文件形式。真实项目中，可以将相同规则统一到模块后，再从脚本调用，避免维护两份规则。
+
+纯函数的 UT 不需要真实数据库，也不需要实际发短信或邮件。外部接口应通过替身控制成功、失败和超时场景；对完整脚本再核对输入文件、输出文件、标准错误与退出码，这类检查属于脚本级测试，不能仅用“校验函数测试通过”代替。
+
+### 从本地 UT 到 Linux 结合测试，还要确认什么
+
+开发和 UT 完成后，将同一份受版本管理的脚本交付到 Linux，再做结合测试，这个流程是合理的。不过，“复制上去即可运行”有几个前提需要确认：
+
+- **解释器与依赖。** 目标 Perl 是否支持使用的语法，模块版本和本机依赖是否已部署；不能只对齐 `.pl` 文件。
+- **文件约定。** 输入编码、LF／CRLF、路径分隔符、文件名大小写、目录权限和临时文件位置是否一致。源码换行与业务数据换行应分别管理，不能随意转换交换文件。
+- **运行环境。** shell、工作目录、环境变量、执行用户和时区是否符合约定；Windows 下能找到的命令或路径，在 Linux 下不一定存在。
+- **调用与结果。** 通过实际 `.ksh`，以及具备条件时的 JP1 作业，验证正常、坏数据、缺文件和重复执行等情况，检查退出码是否一路传回。
+
+最好在进入共享结合测试前，也能在项目标准的 Linux 开发环境或 CI 中运行同一批测试。Windows 通过 UT，是已经完成的一层验证；目标 Linux 的环境与系统间衔接，则是后续需要验证的另一层。
 
 ### 用调试器追一条输入记录
 
@@ -614,52 +784,70 @@ B,nut,3
 
 对同一个固定输入重复运行，本例会重新计算并覆盖结果，因此结果可保持一致；这不代表对数据库写入、消息发送等外部副作用也自动具备幂等性。
 
-完整 Perl 示例的正常数据、空文件、错误表头、非法数量、带引号和跨行的字段、UTF-8、BOM、截断文件、重复运行和文件路径等情况已经运行验证。新增的 `.ksh` 调用示例也已用 **ksh93u+m 1.0.4** 实测正常、部分拒绝、CSV 结构错误与缺文件四种情况，确认只有 `0` 会进入后续步骤。测试环境是 Linux，不据此声明已验证所有 UNIX 或 Windows 环境。
+完整 Perl 示例的正常数据、空文件、错误表头、非法数量、带引号和跨行的字段、UTF-8、BOM、截断文件、重复运行和文件路径等情况已经运行验证。新增的 `.ksh` 调用示例也已用 **ksh93u+m 1.0.4** 实测正常、部分拒绝、CSV 结构错误与缺文件四种情况，确认只有 `0` 会进入后续步骤。新增的 shebang 示例与 10 项 UT 也在同一 Linux 环境通过，并确认失败断言会返回非零退出码。Windows 安装与 PowerShell 命令依据官方资料整理，未在实际 Windows 主机上执行验证。
 
 ## 知识点回顾
 
-### Perl 5 与 Perl 6 是什么关系？
+**Perl 5 与 Perl 6 是什么关系？**
 
 原 Perl 6 在 2019 年改名为 Raku，现在与 Perl 5 独立发展。可以把它们理解为有共同历史的两门姐妹语言，而不是把 Raku 当成现有 Perl 5 项目必须升级到的下一版。运行旧脚本时，要确认解释器和语法，不能只看 `.pl` 后缀。
 
-### 为什么 shell 会调用 Perl？Java 可以替代这些处理吗？
+**为什么 shell 会调用 Perl？Java 可以替代这些处理吗？**
 
 shell 便于启动程序和控制顺序，Perl 便于表达文件解析、文本转换和汇总规则。Java 也能实现这些处理。选择哪种方式，要看已有环境、依赖、任务复杂度和团队维护方式；新任务采用 Spring Batch，还可以利用框架统一组织状态、事务与恢复，但普通 JAR 并不自动具备这些能力。
 
-### 为什么数组叫 `@items`，读取一个元素时却写 `$items[0]`？
+**为什么数组叫 `@items`，读取一个元素时却写 `$items[0]`？**
 
 `@items` 表示整个数组，`$items[0]` 表示其中一个标量元素。符号表达的是这次访问的值的形态，因此访问一个数组元素时使用 `$`。
 
-### 为什么 `$count = @items` 得到数量，而 `@copy = @items` 得到元素？
+**为什么 `$count = @items` 得到数量，而 `@copy = @items` 得到元素？**
 
 接收者给右侧表达式提供了不同上下文：赋给标量时，数组在标量上下文中产生元素数量；赋给数组时，在列表上下文中产生各个元素。遇到类似表达式，要同时看它本身和它被放在什么位置。
 
-### 为什么用 `||` 给数量字段设置默认值可能出错？
+**为什么用 `||` 给数量字段设置默认值可能出错？**
 
 因为 `0` 和字符串 `"0"` 都是假值，`$quantity || 99` 会把有效的零换成 `99`。如果规则只是“未定义时才用默认值”，应使用 `//`；如果需要知道一个哈希键是否存在，则另外使用 `exists`。
 
-### 为什么 `use utf8` 不能代替文件编码设置？
+**为什么 `use utf8` 不能代替文件编码设置？**
 
 `use utf8` 告诉 Perl 怎样理解源代码里的字符；文件句柄的 `:encoding(UTF-8)` 告诉程序怎样把外部文件的字节转换成字符。可以理解为，一个描述“程序文件怎么写”，另一个描述“数据文件怎么读写”。
 
-### 为什么 CSV 不能直接按逗号拆分？
+**为什么 CSV 不能直接按逗号拆分？**
 
 因为逗号可能位于带引号的字段内部，字段还可能包含换行或转义双引号。解析器先识别 CSV 的记录和字段边界，随后才能对字段进行数量或格式校验；简单的 `split /,/` 无法可靠处理这些边界。
 
-### 为什么文件存在，仍不能证明这次批处理成功？
+**为什么文件存在，仍不能证明这次批处理成功？**
 
 文件可能是上一次留下的结果，也可能只是本次写了一部分的文件。本例解析失败时会保留旧报表，拒绝部分数据时则会输出只包含合法记录的汇总。因此，必须一起看退出码、日志和当前运行的结果约定。
 
-### `.ksh` 中“非零就终止”，为什么还要区分 `1` 和 `2`？
+**`.ksh` 中“非零就终止”，为什么还要区分 `1` 和 `2`？**
 
 对外层来说，两者都可以是 NG；对排错来说，`1` 表示本例整体失败，`2` 表示有数据记录被拒绝。既保留外层简单的流程控制，又保留子脚本提供的失败原因。外层应该按约定传播失败，而不是记录一句日志后返回 `0`。
 
-### 换成 Spring Batch 后，失败恢复和短信去重就自动解决了吗？
+**换成 Spring Batch 后，失败恢复和短信去重就自动解决了吗？**
 
 没有。框架提供执行记录、检查点和重试等机制，但仍需正确配置输入读取状态、事务边界和幂等策略。已经发出的短信或邮件也不能靠回滚数据库撤回。同时要把 Job 的执行结果正确映射成进程退出码，外层 `.ksh` 才能继续判断 OK／NG。
 
+**Linux 上能直接运行 `.pl`，是不是就不需要解释器？**
+
+仍然需要。可能是显式执行了 `perl task.pl`，也可能由脚本首行的 `#!` 指定解释器。Linux 环境预先安装了 Perl，不等于操作系统直接执行 Perl 源码。
+
+**Windows 完成 UT 后，为什么还要在 Linux 上验证？**
+
+纯函数的逻辑可能相同，但解释器版本、二进制模块、路径、编码、权限和外部命令可能不同。先验证代码规则，再验证目标环境与实际调用链，才能确认交付后的行为一致。
+
+**JP1、ksh 和 Spring Batch 的区别是什么？**
+
+JP1/AJS 安排什么时候、按什么依赖启动哪些作业；ksh 准备环境并启动进程、返回结果；Spring Batch 管理应用内部的 Job／Step、事务和执行状态。三者协作，结果必须正确传回调度层，才能按约定继续或停止。
+
 ## 参考资料
 
+- [Perl 的启动方式与 shebang：perlrun](https://perldoc.perl.org/perlrun)
+- [Windows 上的 Perl：perlwin32](https://perldoc.perl.org/perlwin32)
+- [Strawberry Perl for Windows](https://strawberryperl.com/)
+- [微软 WSL 安装说明](https://learn.microsoft.com/en-us/windows/wsl/install)
+- [Test::More](https://perldoc.perl.org/Test::More)、[prove 测试运行器](https://perldoc.perl.org/prove)
+- [日立 JP1/AJS3：作业调度与执行管理](https://www.hitachi.co.jp/Prod/comp/soft1/jp1/product/jp1/ajs/index.html)
 - [Perl 历史：perlhist](https://perldoc.perl.org/perlhist)
 - [Raku 官方 FAQ：命名、语言与实现的关系](https://docs.raku.org/language/faq)
 - [Raku grammar 文档](https://docs.raku.org/language/grammars)
