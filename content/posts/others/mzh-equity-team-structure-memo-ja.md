@@ -34,7 +34,7 @@ Unicornは、デリバティブ取引システムの維持管理と、IT 所管�
 
 **AS-IS：現在の体制**
 
-現在はPM1 名、TL2 名に加え、Memberは業務量に応じた人数で、直近では4〜5 名という認識です。BP2 名はこのMemberの内数です。今後も業務量に応じて増減するため、図では「Member：若干」とし、TLごとの個別の担当分けは省略しています。
+現在はPM1 名、TL2 名に加え、Memberは業務量に応じた人数で、直近では4〜5名という認識です。現在のMemberは全員、日本のお客様先のOnshore&#x73FE;場側のメンバーで、海外拠点のMemberはまだ含まれていません。BP2名はこのMemberの内数です。今後も業務量に応じて増減するため、図では「Member：若干」とし、TLごとの個別の担当分けは省略しています。
 
 ```mermaid
 %%{init: {"themeCSS": ".edgeLabel rect { fill: #ffffff !important; opacity: 1 !important; }", "themeVariables": {"edgeLabelBackground": "#ffffff"}, "flowchart": {"htmlLabels": false, "nodeSpacing": 18, "rankSpacing": 32, "curve": "linear"}}}%%
@@ -43,7 +43,7 @@ flowchart TB
     A_U --> A_PM["PM ×1"]
     A_PM --> A_TL1["TL：鄭"]
     A_PM --> A_TL2["TL：日比"]
-    A_TL1 --> A_M["Member：若干<br/>業務量に応じて増減"]
+    A_TL1 --> A_M["Onshore現場側<br/>Member：若干"]
     A_TL2 --> A_M
 ```
 
@@ -53,17 +53,19 @@ flowchart TB
 
 **TO-BE：役割移行・育成後の目標体制案**
 
-Dingさんの採用・配属が実現し、引継ぎ、日本語と業務の習得、実績の確認を経た場合の目標像です。私がPM 代行に軸足を移し、Dingさんと日比さんが技術・開発面を支える体制を考えています。
+Dingさんの採用・配属が実現し、引継ぎ、日本語と業務の習得、実績の確認を経て、ATCP/ATCI 活用まで広げられた場合の目標像です。私がPM代行として全体を統括し、日比さんがOnshore&#x73FE;場側を、新TLを担うDingさんが技術・海外拠点との連携を支える体制を考えています。
 
 ```mermaid
 %%{init: {"themeCSS": ".edgeLabel rect { fill: #ffffff !important; opacity: 1 !important; }", "themeVariables": {"edgeLabelBackground": "#ffffff"}, "flowchart": {"htmlLabels": false, "nodeSpacing": 18, "rankSpacing": 32, "curve": "linear"}}}%%
 flowchart TB
     B_DU["MZH Equity DU"] --> B_U["Unicorn"]
-    B_U --> B_PM["PM代行：鄭"]
+    B_U --> B_PM["PM代行：鄭<br/>全体統括"]
     B_PM --> B_DING["新TL：Ding<br/>育成・引継ぎ後"]
     B_PM --> B_TL["TL：日比"]
-    B_DING --> B_M["Member：若干<br/>業務量に応じて増減"]
-    B_TL --> B_M
+    B_DING <-->|英語で連携| B_REMOTE["ATCP/ATCI<br/>Member：若干"]
+    B_TL --> B_M["Onshore現場側<br/>Member：若干"]
+    B_REMOTE --> B_COST["拠点間のコスト差を活用<br/>総コストの大幅低減へ"]
+    B_M --> B_COST
 ```
 
 将来のMember 人数も固定せず、業務量に応じて増減する想定です。Dingさんを含む具体的な人員配置やATCP/ATCI 活用時の人数・担当範囲は、マネジメントのリソース方針に沿って調整したいです。
@@ -106,14 +108,16 @@ flowchart TB
 flowchart TB
     D_PM["PM代行：鄭<br/>全体統括"] -->|技術・海外連携| D_TL["新TL：Ding<br/>技術統括・英語連携"]
     D_PM -->|Onshore運営| D_HIBI["TL：日比"]
-    D_TL <-->|英語で連携| D_REMOTE["ATCP/ATCI<br/>メンバー"]
-    D_HIBI -->|指示・レビュー| D_ONSHORE["Onshore現場側<br/>メンバー"]
-    D_REMOTE --> D_WORK["役割分担・標準化<br/>開発・テストを実施"]
+    D_TL <-->|英語で連携| D_REMOTE["ATCP/ATCI<br/>Member：若干"]
+    D_HIBI -->|指示・レビュー| D_ONSHORE["Onshore現場側<br/>Member：若干"]
+    D_REMOTE --> D_WORK["開発・テストを分担<br/>海外への移管を拡大"]
     D_ONSHORE --> D_WORK
-    D_WORK --> D_COST["品質を維持し<br/>総コストの低減へ"]
+    D_WORK --> D_COST["拠点間のコスト差を活用<br/>大幅なコスト低減へ"]
 ```
 
 図のATCP/ATCIメンバーは、活用する海外開発メンバーをまとめて示しています。人数や具体的な配置は、マネジメントのご判断に沿って調整する想定です。
+
+現在のMember全員がOnshore&#x73FE;場側にいる体制から、切り出せる開発・テスト業務をATCP/ATCIへ分担・移管し、拠点間のコスト差を活かせることが、この案の大きな利点です。必要な現場対応と品質を確保しながら、業務量に合わせてOnshoreと海外の配分を見直すことで、体制全体の大幅なコスト低減を目指したいです。
 
 まずは切り出しやすい開発・テスト作業から試し、仕様の伝わり方、成果物の品質、Onshore&#x73FE;場側のレビュー負荷を確認してから範囲を広げたいです。利用可能な体制、顧客との契約条件、情報・環境へのアクセスについても、事前確認が必要と考えています。
 
