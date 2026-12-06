@@ -67,7 +67,6 @@ flowchart TB
     B_DING <-->|英語で連携| B_REMOTE["ATCP/ATCI<br/>Member：若干"]
     B_TL --> B_M["Onshore現場側<br/>Member：若干"]
     B_REMOTE --> B_COST["拠点間のコスト差を活用<br/>総コストの大幅低減へ"]
-    B_M --> B_COST
 ```
 
 将来のMember 人数も固定せず、業務量に応じて増減する想定です。Dingさんを含む具体的な人員配置やATCP/ATCI 活用時の人数・担当範囲は、マネジメントのリソース方針に沿って調整したいです。
