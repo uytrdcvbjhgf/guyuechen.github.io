@@ -4,7 +4,7 @@ date = 2026-12-07T12:49:33+09:00
 draft = false
 categories = ['career']
 tags = ['management']
-description = '从一份 Excel VBA WBS 模板出发，比较 Jira、Azure DevOps、GitHub、GitLab、Asana 和 monday.com，讨论工程追溯、成本口径与团队交接。'
+description = '从一份 Excel VBA WBS 模板出发，比较 Jira、GitHub、GitLab、Azure DevOps、Asana 和 monday.com，讨论工程追溯、成本口径与团队交接。'
 +++
 
 最近，博主研究了一位同事做的 Excel VBA 项目管理工具。它能从 WBS 排计划，汇总工时、成本和质量数据，还能提示任务延期、输入异常或发布条件未达标。这份表替 PM 省掉了不少手工汇总，也让博主想到另一个问题。**有一天，最熟悉这套工具的人不在，其他人还能不能独立发周报、解释指标、修改计划？**
@@ -29,16 +29,16 @@ WBS（Work Breakdown Structure，工作分解结构）回答的是「有哪些�
 
 这也暴露了工具真正的依赖。工时漏填，系统只能对缺失作出提示。测试执行数填写得很漂亮，系统仍要从测试结果判断是否通过。人员费率的单位设错，仪表盘可能给出看似精确、实际无法用的成本数字。空模板上的零值也应该显示为「数据未齐」或「暂无数据」，否则很容易被读成没有风险。
 
-这里还有一个容易误会的地方。微软支持在符合条件的 Microsoft 365 客户端和 OneDrive 或 SharePoint Online 上共同编辑 `.xlsm`。Excel 网页版可以打开和编辑含宏的工作簿，运行 VBA 则需要桌面版。对这一类模板，博主会实测成员同时填报、PM 执行批量更新、旧版本恢复和交接后的重跑，尤其要验证会重建工作表的操作能否在保留历史数据的情况下执行。[Excel 共同编辑条件](https://support.microsoft.com/en-us/excel/get-started/collaborate-on-excel-workbooks-at-the-same-time-with-co-authoring) · [Excel 网页版的 VBA 支持范围](https://support.microsoft.com/en-us/excel/work-with-vba-macros-in-excel-for-the-web)
+这里还有一个容易误会的地方。微软支持在符合条件的 Microsoft 365 客户端和 OneDrive 或 SharePoint Online 上共同编辑 `.xlsm`。Excel 网页版可以打开和编辑含宏的工作簿，运行 VBA 则需要桌面版。对这一类模板，博主如果作为 PM 需要督促成员同时填报、执行批量更新、旧版本恢复和交接后的重跑，尤其要验证会重建工作表的操作能否在保留历史数据的情况下执行。甚至还需要做好权限管理防止其他成员无意或者恶意的误操作。这些都是曾经在使用这一类模板工具管理项目的现场遇到过的弊病和顽疾。[Excel 共同编辑条件](https://support.microsoft.com/en-us/excel/get-started/collaborate-on-excel-workbooks-at-the-same-time-with-co-authoring) · [Excel 网页版的 VBA 支持范围](https://support.microsoft.com/en-us/excel/work-with-vba-macros-in-excel-for-the-web)
 
 ## 判断工具好不好，先看这个工作怎么流转
 
-如果一家日本客户每周要看阶段计划、工数实绩、品质数据和课题表，这些交付要求需要保留。其他地区也有依合同设定基线、做成本和质量报告的项目。实际选型上，博主会按谁更新数据、谁读数据、谁批准变更来分场景，不用国家或行业标签直接决定产品。
+如果一家日本客户每周要看阶段计划、工数实绩、品质数据和课题表，这些交付要求需要保留。其他地区也有依合同设定基线、做成本和质量报告的项目。实际选型上，博主更倾向于按谁更新数据、谁读数据、谁批准变更来分场景，不用行业标签直接决定产品。
 
 | 项目类型 | 常见选择 | 主要原因 |
 | --- | --- | --- |
 | Agile／Scrum 软件开发 | Jira、Linear | 管理 Backlog、Sprint 或 Cycle、需求和缺陷 |
-| DevOps 软件开发 | Azure DevOps、GitHub Projects、GitLab | 把任务与仓库、代码评审、测试和部署记录关联起来 |
+| DevOps 软件开发 | GitHub Projects、GitLab、Azure DevOps | 把任务与仓库、代码评审、测试和部署记录关联起来 |
 | 企业级项目管理 | Asana、monday.com | 管理多项目进度、人员负载与跨部门协作 |
 | 复杂计划与预算管理 | Microsoft Project 桌面版、Planner Premium、专业 PPM 平台 | 排程工具支持依赖和基线，项目组合管理（PPM）与财务系统负责更完整的资源、预算和预测 |
 | 小规模交付或项目环境受限 | 组织维护的 Excel 模板、客户批准的内部平台 | 沿用已有报表格式，减少导入成本，按现场条件验证多人使用和交接 |
@@ -58,9 +58,9 @@ WBS（Work Breakdown Structure，工作分解结构）回答的是「有哪些�
 | --- | --- | --- | --- |
 | Excel VBA | 按内部 WBS、表式和公式定制，汇总成本和周报很灵活 | 宏、公式、版本、备份以及恢复能力要由团队维护 | ★★★☆☆ |
 | Jira | 需求、迭代、缺陷、跨角色工作流统一到工作项 | 管理员仍需管配置，跨项目 Plans 和扩展需核对套餐 | ★★★★★ |
-| Azure DevOps | Boards、Repos、Pipelines 和 Test Plans 形成完整的工程记录 | 初始配置较多，测试角色权限和授权需单独核对 | ★★★★★ |
 | GitHub Projects | 在 GitHub 上直接管理 Issue 和 PR，减少研发团队多填一次进度 | 工时审批、复杂排程和跨部门资源管理需另配 | ★★★★☆ |
 | GitLab | 规划、MR、流水线测试报告和部署可以留在同一平台 | Roadmap、Iteration 等能力受版本和授权限制 | ★★★★☆ |
+| Azure DevOps | Boards、Repos、Pipelines 和 Test Plans 形成完整的工程记录 | 初始配置较多，测试角色权限和授权需单独核对 | ★★★★★ |
 | Asana | Portfolio 和 Workload 便于管理层看多项目进度和负载 | 工程追溯主要靠集成，高级资源与时间能力看套餐 | ★★★★☆ |
 | monday.com | 表格式 Board 便于 Excel 用户迁移，可叠加甘特图、基线和自动化 | Board 和字段容易各自为政，需提前统一模板 | ★★★★☆ |
 
@@ -84,12 +84,6 @@ Jira 的基本单位是工作项。有些团队仍习惯称它为 Issue。比如
 
 Backlog 用于整理待办，Scrum Board 或 Kanban Board 用于跟踪状态，Timeline 和 Dashboard 分别帮助看计划和汇报。它有原生工作日志，也能关联代码变更。跨团队的高级 Plans 属于 Jira Cloud Premium／Enterprise 范围。导入时可以先统一一个工作项模板和一组完成标准，再为确有不同审批要求的项目扩展流程。[Jira 功能](https://www.atlassian.com/software/jira/features) · [高级 Plans](https://support.atlassian.com/jira-software-cloud/docs/what-is-advanced-roadmaps/) · [工作日志](https://support.atlassian.com/jira-software-cloud/docs/log-time-on-an-issue/) · [开发工具集成](https://support.atlassian.com/jira-cloud-administration/docs/integrate-with-development-tools/)
 
-### Azure DevOps
-
-Azure DevOps 是微软在 2018 年从 Visual Studio Team Services（VSTS）演进而来的交付平台。Boards、Repos、Pipelines、Test Plans 和 Artifacts 分别承接工作管理、源码、流水线、测试和软件包。这些服务可以一起用，也可以按组织现有的工具链组合。[Azure DevOps 发布介绍](https://azure.microsoft.com/en-us/blog/introducing-azure-devops/) · [Azure DevOps 服务说明](https://learn.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops?view=azure-devops)
-
-它适合已有微软工程工具链的团队，也适合多团队系统开发，以及需要把需求、测试用例和上线记录串起来的企业项目。例如一项核心接口改修，可以从 Boards 的需求追到 PR、构建和 Test Plans 中的验证记录。Delivery Plans 也可以按迭代查看多团队排期及依赖。Boards 可用预计、剩余、已完成工作量字段跟踪任务投入与估算，正式工时台账和测试人员的授权仍要分别确认。[Delivery Plans](https://learn.microsoft.com/en-us/azure/devops/boards/plans/review-team-plans?view=azure-devops) · [工作量字段](https://learn.microsoft.com/en-us/azure/devops/boards/queries/query-numeric?view=azure-devops) · [Test Plans](https://learn.microsoft.com/en-us/azure/devops/test/overview?view=azure-devops)
-
 ### GitHub Projects
 
 GitHub 从 Git 仓库托管与代码协作发展而来，后来把 Issues 和 Pull Requests 集中到 Projects 的表格、看板和 Roadmap。对已经以 PR 评审和 Actions 流水线组织交付的团队，这意味着计划可以直接关联工程记录。开源维护、内部平台研发和应用交付都适用。组织级 Projects 也可以汇集多个仓库的工作。[GitHub 官方介绍](https://github.com/about) · [GitHub Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects)
@@ -101,6 +95,12 @@ GitHub 从 Git 仓库托管与代码协作发展而来，后来把 Issues 和 Pu
 GitLab 始于 2011 年的开源 Git 协作项目，早期就加入了持续集成，逐步把计划、代码评审、构建和部署连在一起。它适合已用 GitLab 管代码与 Runner 的产品研发或平台工程团队，也可纳入要求评估自托管的企业项目候选。对已经采用 GitLab 的团队，博主会把推荐提高到 ★★★★★。[GitLab 官方沿革](https://handbook.gitlab.com/handbook/company/history/) · [GitLab Issues](https://docs.gitlab.com/user/project/issues/)
 
 Issue 记录任务，Merge Request（MR）承接代码评审，流水线可以展示测试结果。它也有原生预计工时和实际耗时记录。用 Epic、Roadmap 或 Iteration 管较大范围的工作时，要核对所用版本和订阅。批准预算、费率及 EAC 则可以用工作项和工时做输入，由财务与分析层统一计算。[Roadmap](https://docs.gitlab.com/user/group/roadmap/) · [Iteration](https://docs.gitlab.com/user/group/iterations/) · [工时跟踪](https://docs.gitlab.com/user/project/time_tracking/) · [流水线测试报告](https://docs.gitlab.com/ci/testing/unit_test_reports/)
+
+### Azure DevOps
+
+Azure DevOps 是微软在 2018 年从 Visual Studio Team Services（VSTS）演进而来的交付平台。Boards、Repos、Pipelines、Test Plans 和 Artifacts 分别承接工作管理、源码、流水线、测试和软件包。这些服务可以一起用，也可以按组织现有的工具链组合。[Azure DevOps 发布介绍](https://azure.microsoft.com/en-us/blog/introducing-azure-devops/) · [Azure DevOps 服务说明](https://learn.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops?view=azure-devops)
+
+它适合已有微软工程工具链的团队，也适合多团队系统开发，以及需要把需求、测试用例和上线记录串起来的企业项目。例如一项核心接口改修，可以从 Boards 的需求追到 PR、构建和 Test Plans 中的验证记录。Delivery Plans 也可以按迭代查看多团队排期及依赖。Boards 可用预计、剩余、已完成工作量字段跟踪任务投入与估算，正式工时台账和测试人员的授权仍要分别确认。[Delivery Plans](https://learn.microsoft.com/en-us/azure/devops/boards/plans/review-team-plans?view=azure-devops) · [工作量字段](https://learn.microsoft.com/en-us/azure/devops/boards/queries/query-numeric?view=azure-devops) · [Test Plans](https://learn.microsoft.com/en-us/azure/devops/test/overview?view=azure-devops)
 
 ### Asana
 
@@ -132,9 +132,9 @@ Microsoft Project 桌面版沿着专业排程工具的路线发展，适用于�
 | --- | --- | --- | --- | --- |
 | Excel VBA | 自定义 WBS、依赖与甘特图 | 阶段分类、缺陷汇总 | 填报测试数据，公式检查发布条件 | 集成或手动 |
 | Jira | 工作项层级、Timeline，跨团队用 Plans | Scrum／Kanban、Bug 工作项 | 缺陷原生，正式测试用例和结果通常靠集成 | 开发工具集成 |
-| Azure DevOps | 工作项层级、依赖与 Delivery Plans | Boards、Sprint、Bug 工作项 | Test Plans 与 Pipelines 可关联需求、测试和构建 | Repos、Pipelines 原生 |
 | GitHub Projects | 子 Issue、阻塞关系与 Roadmap | Iteration 字段、Issue、看板 | Actions 检查与部署记录，人工测试和验收需另设计 | 仓库、PR、Actions 原生 |
 | GitLab | 工作项、里程碑与 Roadmap | Issue、看板与 Iteration | CI 测试报告与发布记录，完整测试管理需另评估 | 仓库、MR、CI/CD 原生 |
+| Azure DevOps | 工作项层级、依赖与 Delivery Plans | Boards、Sprint、Bug 工作项 | Test Plans 与 Pipelines 可关联需求、测试和构建 | Repos、Pipelines 原生 |
 | Asana | 任务与子任务、Timeline／甘特图、依赖 | 可配置任务板与缺陷流程 | 配置验收清单或集成测试系统 | 集成 |
 | monday.com | Board、甘特图、依赖与基线快照 | 可配置任务板，专门研发需求另评 monday dev | 配置验收清单或集成测试系统 | 集成 |
 
@@ -144,9 +144,9 @@ Timeline 或 Roadmap 主要解决「什么时候做什么」的可视化。如�
 | --- | --- | --- | --- | --- |
 | Excel VBA | 逐日填报、按个人与分类汇总 | 自定阈值、趋势和信号灯 | 模板公式，取决于输入与换算口径 | 核对共同编辑条件、宏维护和备份 |
 | Jira | 原生工作日志，审批和容量按需扩展 | 过滤器、Dashboard 与自动化 | 集成工时、财务和 BI，或评估扩展 | 权限与工作项历史，配置需交接 |
-| Azure DevOps | 工作量字段和迭代容量，工时台账另配 | 查询、仪表盘与通知 | 集成工时、财务与分析 | 组织和项目权限，核对不同角色访问级别 |
 | GitHub Projects | 自定义字段可汇总少量数据，正式工时需集成 | Insights、工作流与 Actions | 集成财务与分析 | 组织级项目权限和仓库权限分别核对 |
 | GitLab | 原生耗时记录，正式审批和容量按需补齐 | 看板、里程碑与规则／集成 | 集成费率、预算、实际成本与分析 | Group／Project 角色，核对部署方式与授权 |
+| Azure DevOps | 工作量字段和迭代容量，工时台账另配 | 查询、仪表盘与通知 | 集成工时、财务与分析 | 组织和项目权限，核对不同角色访问级别 |
 | Asana | Workload 和时间跟踪，核对套餐 | Portfolio、仪表盘与规则 | 工时、预算功能可作输入，正式 EVM 另建口径 | 项目与组织权限，核对客户访客视图 |
 | monday.com | 计时列和 Workload，核对套餐 | Dashboard、列与自动化 | 可做公式与预算视图，正式 EVM 另建口径 | 工作区与 Board 权限，共用模板需有人负责 |
 
@@ -174,7 +174,7 @@ Timeline 或 Roadmap 主要解决「什么时候做什么」的可视化。如�
 
 这里的 BAC 是完工预算。若这次成本偏差是一次性的，剩余工作预计能按原估算完成，可以用 AC +（BAC − EV）作为另一种预测，结果是 5375 万日元。差异来自对剩余工作的假设。算式背后还需要约定什么时候确认工作完成、如何变更基线、成本从哪里导入，以及费率按小时、人日还是人月统一。分母为零或数据未齐时，应先标记「未取得」或「不适用」。[美国能源部的挣值管理说明](https://www.energy.gov/em/earned-value-management)
 
-如果选 Jira，博主会让 Jira 管任务、缺陷和工作流，用团队认可的工时台账与财务实际成本提供输入，再让 BI 或仍在使用的 Excel 计算批准的指标。Azure DevOps、GitHub、GitLab 也可以用同一思路。这样，客户周报能保留熟悉的格式，报表公式还能独立审阅和回算。选插件时要拿真实口径做样例，验证工时审批、历史费率、调整分录和导出范围。
+如果选 Jira，博主会让 Jira 管任务、缺陷和工作流，用团队认可的工时台账与财务实际成本提供输入，再让 BI 或仍在使用的 Excel 计算批准的指标。GitHub、GitLab、Azure DevOps 也可以用同一思路。这样，客户周报能保留熟悉的格式，报表公式还能独立审阅和回算。选插件时要拿真实口径做样例，验证工时审批、历史费率、调整分录和导出范围。
 
 ## 换工具之前，做一次交接演练
 
