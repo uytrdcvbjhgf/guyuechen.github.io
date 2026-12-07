@@ -1,3 +1,13 @@
+/* Center rendered diagrams within the article column. */
+.post-content .mermaid {
+  overflow-x: auto;
+}
+
+.post-content .mermaid > svg {
+  display: block;
+  margin-inline: auto;
+}
+
 /* 🌗 节点背景 + 边框（统一视觉风格） */
 div.mermaid .node rect,
 div.mermaid .node polygon,
