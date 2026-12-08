@@ -1,19 +1,19 @@
 +++
-title = '一个刚进入金融 IT 项目的新人应该怎么学？'
+title = '进入日本金融 IT 项目如何快速上手？'
 date = 2026-12-08T10:25:22+09:00
 draft = false
 categories = ['career']
 tags = ['java', 'springboot']
-description = '面向第一次接手日本金融 Java 项目的开发者，按相关度和重要度排序复习资料，解读技术选型，并从一条 IT1 用例入手读懂业务、代码和测试结果。'
+description = '面向刚刚接手日本金融 Java 项目的开发者，按相关性和重要性排序复习资料，并梳理日语术语、工程流程、技术选型和验证方法。'
 +++
 
-第一次接手银行系改修，手上的信息可能只有「Java／Spring」「IT1 验证」「再打鍵」。IT1 通常是项目划分的第一阶段结合测试。UC 常指 Use Case（业务场景），一个 UC 下可能有多个测试条件。打鍵是按试验手顺操作，再打鍵则是重跑指定用例。具体范围看项目的试验规格书。
+从国内或英语项目转入日本金融团队，已经积累的开发、联调和上线经验都用得上。刚接手银行系改修，先把项目里的日语叫法与你熟悉的工作对上。比如收到「基本設計の差分を確認して、結合試験のエビデンスを更新してください」，要弄清的是哪一版设计已经获批、变更影响哪些场景，以及谁会用什么证据判定通过。
 
-例如，审批一笔申请，预期画面显示成功、申请状态从「待审批」变为「已审批」，还要留下一条操作记录。能从一次操作找到这些结果，再解释哪一步偏离了预期，就已经读懂了系统的一小段。下面的顺序适用于 **已有 Java 基础，准备接手既有金融系统的 IT1、调查或改修** 的开发者。
+技术栈也按手上的工作来认。客户渠道可能走独立前端和 Java API，账务处理可能留在主机，日终又有另一套调度和文件接口。先顺着一项变更看清它跨了哪些模块、在哪个环境验证，再决定要补 Spring、数据库、接口还是作业知识。下面以接手既有 Java／Spring 应用的开发者为例。
 
 ## 进场前的阅读优先级
 
-**相关度**看一篇文章能否直接帮你完成这类任务，**重要度**看知识点对调查、改修和验证有多关键。五颗星表示优先补。遇到的第一条 UC 是批处理时，作业类文章的优先级就会上升。
+**相关性**看文章能否直接用于当前的调查、改修和验证，**重要性**看掌握这个知识点对顺利交付有多关键。每颗实心星计 1 分，两项相加得出总分，满分 10 分。顺位按总分降序排列，同分时按建议的复习先后排列。接手批处理或其他专项时，可以按实际任务重评。
 
 <style>
 @media (max-width: 640px) {
@@ -22,7 +22,10 @@ description = '面向第一次接手日本金融 Java 项目的开发者，按�
     overflow-wrap: anywhere;
   }
 
-  #financial-it-reading-priorities :is(th, td):first-child {
+  #financial-it-reading-priorities :is(th, td):nth-child(-n+4) {
+    min-width: 0;
+    padding-inline: 3px;
+    font-size: 0.8em;
     white-space: nowrap;
   }
 }
@@ -30,23 +33,45 @@ description = '面向第一次接手日本金融 Java 项目的开发者，按�
 
 <div id="financial-it-reading-priorities">
 
-| 顺位与评分 | 从哪里读起 |
-| --- | --- |
-| **1**<br>相关 ★★★★★<br>重要 ★★★★★ | 先读第 4、7 节。用 `@RequestMapping` 找入口，再追到 Bean 和配置文件。[Java 中的注解](https://guyuechen.icu/posts/java/feature/annotation/) |
-| **2**<br>相关 ★★★★★<br>重要 ★★★★★ | 先读第 7～9 节。看异常上下文、失败后的数据一致性，以及异常被吞掉的情况。[《Effective Java》异常篇](https://guyuechen.icu/posts/java/clean-code/effective-java/exceptions/) |
-| **3**<br>相关 ★★★★☆<br>重要 ★★★★☆ | 看 JUnit 5 和 Mockito，重点是 `when` 和 `verify`。单测覆盖改修分支，IT1 验证系统联动。[浅谈一些 UT 测试框架](https://guyuechen.icu/posts/java/framework/ut/) |
-| **4**<br>相关 ★★★★☆<br>重要 ★★★★☆ | 看 Spring 代理、统一日志和异常处理。数据异常时，追到调用和事务边界。[面向切面编程（AOP）](https://guyuechen.icu/posts/java/feature/aop/) |
-| **5**<br>相关 ★★★☆☆<br>重要 ★★★★☆ | 用支付示例复习金额、状态和重复处理。示例用 Node.js，验证思路也适用于 Java。[Webhook 与支付结果通知](https://guyuechen.icu/posts/dev/webhook-payment-notifications/) |
-| **6**<br>相关 ★★★☆☆<br>重要 ★★★★☆ | 先读 JDBC 一节。找 SQL 参数和结果集，再按业务编号核对数据。[Java 进阶特性](https://guyuechen.icu/posts/java/feature/advanced-feature/) |
-| **7**<br>相关 ★★★☆☆<br>重要 ★★★☆☆ | 看 `git log`、`git diff` 和合并记录。确认修复的提交和部署的版本是否对应。[Git 手册](https://guyuechen.icu/posts/dev/git/) |
-| **8**<br>相关 ★★★☆☆<br>重要 ★★★☆☆ | 接到 JSON 接口时看 Jackson 小节。重点是字段映射、空值、枚举和日期。[Java 与 JSON](https://guyuechen.icu/posts/java/feature/json-serialization/) |
-| **9**<br>相关 ★★☆☆☆<br>重要 ★★☆☆☆ | 确认负责 Spring Batch 作业后升到 ★★★★★。看 Job／Step、作业参数、重启和 Retry／Skip。[SpringBatch 简介](https://guyuechen.icu/posts/java/framework/spring-batch/introduction/) · [作业流](https://guyuechen.icu/posts/java/framework/spring-batch/job/) · [错误处理](https://guyuechen.icu/posts/java/framework/spring-batch/error/) |
+| 顺位 | 相关性 | 重要性 | 总分 | 从哪里读起 |
+| :---: | :---: | :---: | :---: | --- |
+| 1 | ★★★★★ | ★★★★★ | 10 | 先读第 4、7 节。查请求入口、Bean 和运行配置。[Java 中的注解](https://guyuechen.icu/posts/java/feature/annotation/) |
+| 2 | ★★★★★ | ★★★★★ | 10 | 先读第 7～9 节。看异常上下文、失败后的数据一致性，以及异常被吞掉的情况。[《Effective Java》异常篇](https://guyuechen.icu/posts/java/clean-code/effective-java/exceptions/) |
+| 3 | ★★★★☆ | ★★★★☆ | 8 | 看 JUnit 5 和 Mockito，重点是 `when` 和 `verify`。单测覆盖改修分支，结合测试验证系统联动。[浅谈一些 UT 测试框架](https://guyuechen.icu/posts/java/framework/ut/) |
+| 4 | ★★★★☆ | ★★★★☆ | 8 | 看 Spring 代理、统一日志和异常处理。数据异常时，追到调用和事务边界。[面向切面编程（AOP）](https://guyuechen.icu/posts/java/feature/aop/) |
+| 5 | ★★★☆☆ | ★★★★☆ | 7 | 用支付示例复习金额、状态和重复处理。示例用 Node.js，验证思路也适用于 Java。[Webhook 与支付结果通知](https://guyuechen.icu/posts/dev/webhook-payment-notifications/) |
+| 6 | ★★★☆☆ | ★★★★☆ | 7 | 先读 JDBC 一节。找 SQL 参数和结果集，再按业务编号核对数据。[Java 进阶特性](https://guyuechen.icu/posts/java/feature/advanced-feature/) |
+| 7 | ★★★☆☆ | ★★★☆☆ | 6 | 看 `git log`、`git diff` 和合并记录。确认修复的提交和部署的版本是否对应。[Git 手册](https://guyuechen.icu/posts/dev/git/) |
+| 8 | ★★★☆☆ | ★★★☆☆ | 6 | 接到 JSON 接口时看 Jackson 小节。重点是字段映射、空值、枚举和日期。[Java 与 JSON](https://guyuechen.icu/posts/java/feature/json-serialization/) |
+| 9 | ★★☆☆☆ | ★★☆☆☆ | 4 | 负责 Spring Batch 作业时优先读。看 Job／Step、作业参数、重启和 Retry／Skip。[SpringBatch 简介](https://guyuechen.icu/posts/java/framework/spring-batch/introduction/) · [作业流](https://guyuechen.icu/posts/java/framework/spring-batch/job/) · [错误处理](https://guyuechen.icu/posts/java/framework/spring-batch/error/) |
 
 </div>
 
-进场前时间紧，可以只读前三行对应的小节。拿到试验规格书后，找一条正常用例，把业务操作、执行入口、预期状态和核对位置写在同一页。它会告诉你接下来该翻 SQL、接口文档，还是作业手顺。
+进场前时间紧，可以先读前三行的小节。已经知道负责的模块时，用手上的一条业务流程把这些知识串起来。找出执行入口、预期状态和核对位置，再补这条路径上缺的知识。
+
+## 接手后先对齐日语术语和工程流程
+
+### 把术语和实际交付对上
+
+- **要件定義・基本設計・詳細設計。** 要件定义常用来确认业务规则，基本设计通常描述画面、接口和外部行为，详细设计再落到处理顺序、数据项和实现细节。遇到 `仕様変更`（规格变更），先问这次以哪一版获批文档为基线，以及哪些文档和用例要同步更新。
+- **製造・改修・影響調査。** `製造` 常指编码实现，`改修` 指对已有功能做修正或变更。`影響調査` 要查改动还会影响哪些调用方、页面、共用组件或下游作业。拿到改修票时，可以先用项目里的设计书、调用关系和近期提交圈定范围。
+- **単体試験・結合試験・総合試験・受入試験。** 可以粗略对应 Unit Test、Integration Test、System Test 和 User Acceptance Test。`IT1`、`IT2` 往往是项目自己划分的结合测试阶段。范围可能按模块、对接系统或可用环境划分，用当期的测试计划确认谁执行、用什么数据和按什么标准判定。[IPA 金融与保险业工程数据](https://www.ipa.go.jp/digital/software-survey/metrics/hjuojm000000c6it-att/000102172.pdf)
+- **打鍵・再打鍵・エビデンス。** `打鍵` 是按测试手顺执行操作，常见于画面验证。`再打鍵` 是在约定条件下重跑目标用例。`エビデンス` 是便于复核的证据，可能是截图、接口响应、日志或数据库结果。准备复测时，先确认目标版数、初始数据和要留的证据。
+- **障害票・課題票・テスト消化。** `障害票` 常记录测试中的缺陷和调查结果，`課題票` 也可能跟踪规格确认、依赖或待决定的问题。`消化数` 记录已执行的用例数量。通过、失败和因条件不足暂缓，可以按项目规则分别汇总。统一用例编号、票据和证据的关联方式，接手的人才能复核。[项目管理工具与交付证据](https://guyuechen.icu/posts/dev/how-to-choose-project-management-tools/)
+
+### 顺着一项改修熟悉项目
+
+1. **把业务预期说清楚。** 假设要改一条申请审批流程。用设计书确认谁能审批、申请从什么状态变成什么状态、下游应得到什么结果。UC 常指 Use Case（业务场景），一条 UC 可以带有正常、权限不足和重复操作等多种用例。日方同事说「対象 UC」时，顺手确认具体的用例编号和判定条件。
+2. **把设计、运行版本和数据对上。** 用请求路径、作业名或接口编号定位代码，再确认测试环境运行的制品、环境配置和数据时间。比如审批返回成功，预期是申请状态更新并写入操作记录，就用同一个申请编号对照画面、服务端日志和数据库记录。
+3. **把调查和复测结果写回同一张票。** 记清测试环境、版数、前置条件、预期与实际，以及最早出现差异的位置。改修后从等价的初始状态重跑原用例，再检查影响范围内的相邻用例。碰到范围或口径不明，可以这样确认。「対象のケース番号と試験仕様書の版数、今回の判定条件を確認させていただけますか。」
+
+有些现场把设计书、试验表和证据放在共享目录，也有团队把它们关联到工单或代码库。刚接手时确认每种资料的正式存放位置、版本和负责确认的人。这套对应关系理清后，原来熟悉的代码评审、缺陷跟踪和发布检查就能继续用上。
 
 ## 日本金融系统怎么选技术
+
+### 先确认自己负责的业务边界
+
+看到银行系统的构成图时，可以先找 **勘定系**（存款、贷款、记账等核心处理）、**渠道系**（网银、手机银行或柜面）、**情報系**（数据汇总、风险分析和管理报表）与 **対外接続系**（和外部机构或网络的接口）。这些边界会影响验证位置。比如渠道收到「受理成功」，规格书可能还约定后续记账、通知和对账。先确认各步骤由谁完成，以及哪个系统记录当前实际状态。[日本央行报告中的业务领域划分](https://www.boj.or.jp/research/brp/fsr/fsrb240130.htm)
 
 ### Java 为什么常见
 
@@ -54,7 +79,9 @@ description = '面向第一次接手日本金融 Java 项目的开发者，按�
 
 金融系统经常要维持多年。Java 有长期维护的 JDK 版本，Spring 和 Java 企业生态涵盖事务、数据库访问、消息与测试。团队可以沿用已有库、构建流程和运维经验，分阶段更新应用。具体路线各异。日本住宅金融支援机构在 2018 年把以 COBOL 构建的综合在线系统迁到了 Java 环境。GMO Payment Gateway 的公开案例则介绍了用 Spring Boot 跑在线支付 API，并用 Spring Batch 处理定期扣款和商户结算。[Oracle Java 支持周期](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) · [住宅金融支援机构更新案例](https://it.impress.co.jp/articles/-/16366) · [GMO Payment Gateway 的 Spring Boot 案例](https://www.gmo-pg.com/blog/articles/article-0166/)
 
-同样是 Java，有的模块以 Spring Boot JAR 部署，有的沿用 Spring MVC、XML 配置和应用服务器上的 WAR。持久化也可能用 MyBatis、JPA 或项目自己的访问层。金融系统还可能由既有主机负责记账，Java 应用负责渠道接入。第一次看仓库，先确认 JDK、框架版本、实际启动的模块、部署制品和环境配置。
+同样是 Java，有的模块以 Spring Boot JAR 部署，有的沿用 Spring MVC、XML 配置和应用服务器上的 WAR。持久化也可能用 MyBatis、JPA 或项目自己的访问层。金融系统还可能由既有主机负责记账，Java 应用负责渠道接入。
+
+接手仓库后，从 `pom.xml` 或 `build.gradle` 确认 JDK 和框架版本，从启动配置和部署手顺确认负责的模块怎样打包、在什么环境运行。线上请求可以按 URL 查 `@RequestMapping` 或旧框架的路由配置。批处理可以按作业编号查启动脚本、Job 和输入文件。项目跨多个仓库时，记下测试环境的制品版本，再找到对应的代码提交和配置。
 
 ### 关系型数据库和 NoSQL 各管什么
 
@@ -62,11 +89,15 @@ description = '面向第一次接手日本金融 Java 项目的开发者，按�
 
 **NoSQL 常用来补充某类访问需求。** Redis 可以缓存热点参考数据或存短期会话。MongoDB 可以存字段经常变化、按整份读取的文档。一个系统可以把审批状态写在关系型库里，同时用 Redis 加速画面查询。遇到「画面还是旧状态」时，要先查主记录，再看缓存键、过期时间和失效逻辑。[SpringBoot 整合 NoSQL](https://guyuechen.icu/posts/java/springboot/nosql/)
 
+从熟悉的数据库换到项目现用产品，可以先对照 `テーブル定義書`（表定义）和应用实际执行的 SQL。查一笔交易时，核对业务编号、币种、金额单位和状态，再看每个日期字段的意义。`営業日` 是业务日，`処理日` 是处理日期，跨日批处理可能按前一营业日的数据结算。日期口径对上以后，再检查边界条件、事务和缓存，调查会快不少。
+
 ### 哪些业务会往云端迁移
 
 日本央行在 **2023 年 4～5 月**对其 155 家往来金融机构做过调查，结果于 2024 年公开。**93.5%** 的调查对象已经在某些业务中使用云。按领域看，其他一般系统是 **91.0%**，信息系系统是 **41.9%**，互联网或移动银行是 **25.2%**，核心账务系统（勘定系）是 **5.8%**，也就是 9 家。这些是受调查机构使用云的比例。同一家机构可以在多个领域使用云。[日本央行云使用调查，图表 1、2](https://www.boj.or.jp/research/brp/fsr/data/fsrb240130a.pdf#page=5)
 
-内部办公、信息分析、波动较大的风险计算和新建数字渠道，常有采用 SaaS 或按量扩缩的理由。核心账务、跨行清算等模块还要评估外部专线、切换窗口、恢复时间与恢复点目标，以及失效时如何对账和回退。现有应用、核心账务和渠道可以分批迁移，形成一段时间的混合部署。金融机构还会审查云服务商及其分包方的管理、访问控制、审计和故障应对安排。[日本银行报告正文](https://www.boj.or.jp/research/brp/fsr/fsrb240130.htm) · [日本金融厅金融领域网络安全指导方针](https://www.fsa.go.jp/news/r6/sonota/20241004/20241004.html)
+内部办公、信息分析、波动较大的风险计算和新建数字渠道，常有采用 SaaS 或按量扩缩的理由。核心账务、跨行清算等模块还要评估外部专线、切换窗口、恢复时间与恢复点目标，以及失效时如何对账和回退。现有应用、核心账务和渠道可以分批迁移，形成一段时间的混合部署。金融机构还会审查云服务商及其分包方的管理、访问控制、审计和故障应对安排。[日本金融厅金融领域网络安全指导方针](https://www.fsa.go.jp/news/r6/sonota/20241004/20241004.html)
+
+刚到云上或混合部署的项目，可以先在构成图里区分 `オンプレ`（本地部署环境）、云上的应用和数据库，以及走专线或私网的连接。读发布手顺时分清 `本番切替`（生产切换）和 `切り戻し`（回退）。若任务是 `現新比較`，可以按照同一营业日和输入，分别核对现行系统和新系统的处理件数、金额、差异记录和下游接收结果。
 
 ### 前端和后端什么时候分开
 
@@ -75,6 +106,8 @@ description = '面向第一次接手日本金融 Java 项目的开发者，按�
 - **同一项目内并存**也很合理。比如沿用内部审批的服务端页面，同时让新客户渠道走独立前端。看实际系统时，可以从页面模板、`package.json`、接口规格书和部署清单判断这次改修跨几套制品。
 
 前后端分离的比例取决于分母是机构、项目还是单个渠道，也取决于「分离」指通过 API 交互还是独立发布。现有公开案例能说明形态，缺少用同一口径统计日本金融项目的可比样本。面对具体项目，弄清自己负责的页面如何发布、依赖哪份 API，比拿行业比例推断架构更有效。
+
+定位一项画面改动时，可以把 `画面設計書` 和 `IF 仕様書` 放在一起看。以前写过表单校验，就对照这次哪一层检查必填项、哪里决定业务错误码、页面收到错误后怎样展示。前后端独立发布时，验证记录上也可以写明页面和 API 的版本，方便在不同环境复现。
 
 ## 中间件在哪些业务出现，Spring Boot 怎么对接
 
@@ -88,7 +121,9 @@ description = '面向第一次接手日本金融 Java 项目的开发者，按�
 | 日终结算、批量对账、文件送收信 | HULFT 等文件传输工具，JP1/AJS 或其他调度系统 | 调度层启动脚本或 Java 进程，Spring Batch 管应用内 Job／Step。核对营业日、文件名、编码和退出码，再确认作业从哪里重启、文件如何避免重复入账。[JP1、ksh 与 Spring Batch 的分工](https://guyuechen.icu/posts/dev/perl-language-and-batch-processing/) |
 | 参考数据热点查询、短期会话 | Redis | 用项目已有的 Spring Data Redis、`RedisTemplate` 或 Cache 配置。查 key、TTL、失效时机和缓存暂时不可用时的行为。[Spring Boot Redis 配置](https://docs.spring.io/spring-boot/3.5/reference/data/nosql.html#data.nosql.redis) |
 
-如果第一条 UC 涉及 IBM MQ，可以按三个步骤接手。
+日方资料里的 `連携先` 是对接系统，`ジョブネット` 是有依赖关系的作业组。在线接口、消息、文件都可能叫作「連携」，出问题时可以先找接口规格和处理时点。比如异步申请的 `受付済` 表示受理阶段完成，后面的 `処理済` 要等消费者或作业执行，再根据业务编号查下游结果。
+
+如果负责的接口用 IBM MQ，可以按三个步骤接手。
 
 1. **确认项目的连接方式。** 找已有的发送方和监听器，再看构建文件中的 Spring Boot 和 MQ 客户端版本。从 Boot 2 迁到 Boot 3 时，JMS API 由 `javax.jms` 换成 `jakarta.jms`，MQ 客户端也要配套。项目已有队列或连接工厂时，先确认本次改修在哪个模块生效。[IBM MQ Spring JMS 适配与版本说明](https://github.com/ibm-messaging/mq-jms-spring)
 2. **把连接配置和业务代码对上。** 在试验环境确认队列管理器、通道、目标队列和连接认证方式。把这些连接参数交给项目既有的外部配置机制，业务代码按约定的消息结构发送或接收。跟一笔测试申请的编号，就能把业务日志、消息和处理记录对应起来。[Spring Boot 外部配置](https://docs.spring.io/spring-boot/3.5/reference/features/external-config.html)
@@ -103,4 +138,4 @@ description = '面向第一次接手日本金融 Java 项目的开发者，按�
 - **负责消息、缓存或状态同步。** 从消息契约、业务唯一键、缓存过期和重复执行开始，跟踪一次正常处理和一次重试。[IBM MQ Spring JMS 示例](https://github.com/ibm-messaging/mq-jms-spring) · [Spring Data Redis 参考文档](https://docs.spring.io/spring-data/redis/reference/)
 - **负责云上应用或迁移验证。** 先确认流量入口、应用日志位置、数据库在哪里，以及哪些下游仍在原机房。若系统部署在 Kubernetes，再从负责模块的 Deployment 或 Job 确认制品版本和执行状态。[AWS Well-Architected 可靠性支柱](https://docs.aws.amazon.com/ja_jp/wellarchitected/latest/reliability-pillar/welcome.html) · [Kubernetes Deployment 文档](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 
-初次汇报可以围绕一条 UC 展开。记下用例编号、测试版本、测试数据的初始状态、判定结果和需要追查的证据。改修后重跑时，先确认新的制品已部署，并把测试数据准备到预期的初始状态。把这条路径走通，下一条用例往往就能顺着已有的入口、配置和数据继续查。
+接手后的进度同步可以用现场已有的词说清范围、事实和下一步。比如「申請承認の結合試験で、画面に成功メッセージが表示されましたが、申請ステータスが更新されていません。対象の申請番号とログは障害票に記載しました。更新処理を確認し、修正版の反映後に再打鍵します。」有了明确的用例和证据，负责不同系统的成员也能接着同一条记录往下查。
