@@ -21,6 +21,10 @@ description = '面向第一次接手日本金融 Java 项目的开发者，按�
     word-break: normal;
     overflow-wrap: anywhere;
   }
+
+  #financial-it-reading-priorities :is(th, td):first-child {
+    white-space: nowrap;
+  }
 }
 </style>
 
