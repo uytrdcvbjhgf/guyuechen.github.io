@@ -5,7 +5,7 @@ draft = false
 categories = ['diary']
 tags = ['diary']
 author = 'Shiyu Ding'
-description = '丁士玉（テイ シギョク）の仕事の経験、チームでできること、日本語の課題とこれからの取り組みを紹介します。'
+description = '丁士玉（ディン シーユー）の仕事の経験、チームでできること、日本語の課題とこれからの取り組みを紹介します。'
 robotsNoIndex = true
 searchHidden = true
 ShowPostNavLinks = false
@@ -26,7 +26,7 @@ publishResources = true
   </a>
 </figure>
 
-**丁士玉（テイ シギョク）／Shiyu Ding**
+**丁士玉（ディン シーユー）／Shiyu Ding**
 
 | プロフィール | 内容 |
 | --- | --- |
@@ -42,7 +42,7 @@ publishResources = true
 
 アクセンチュアの各部署の DU lead & Team lead へ
 
-はじめまして。丁士玉（テイ シギョク）です。現在は横浜に住み、eBay Japanでインフラストラクチャーエンジニアとして働いています。
+はじめまして。丁士玉（ディン シーユー）です。現在は横浜に住み、eBay Japanでインフラストラクチャーエンジニアとして働いています。
 
 **eBay で働き始めたのは2024 年 5 月で、日本へ来たのは2025 年末です。** eBay Global（米国本社）が勤務拠点を見直したため、日本へ移ることになりました。日本に住んでからは約 1 年です。この機会に初めて日本で暮らし、生活や文化を知りました。日本での生活が好きになり、これからも日本で長く働きたいと思っています。
 
@@ -112,7 +112,7 @@ eBay では、**3,000 人以上のエンジニアが使うCIサービス** の�
 </style>
 
 <div style="break-inside:avoid;page-break-inside:avoid;">
-  <p><strong>丁士玉（テイ シギョク）</strong></p>
+  <p><strong>丁士玉（ディン シーユー）</strong></p>
   <p style="font-size:0.85em;line-height:1.6;margin:0;">
     <strong>More info →</strong><br>
     <a href="https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-ja/" style="overflow-wrap:anywhere;word-break:break-word;">https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-ja/</a><br>
