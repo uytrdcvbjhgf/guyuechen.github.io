@@ -35,7 +35,7 @@ publishResources = true
 | 出生地 | 中国・新疆ウイグル自治区ウルムチ市 |
 | 英語 | 英語で技術開発チームをリード可／海外勤務経験あり |
 | 日本語 | N3 相当（独学 1 年）／目標：2 年以内に仕事で自由に会話・意思表現 |
-| メール | [dingshiyu39@gmail.com](mailto:dingshiyu39@gmail.com) |
+| メール | [dingshiyu91@gmail.com](mailto:dingshiyu91@gmail.com) |
 | 電話番号 | [+81 80-2578-4709](tel:+818025784709) |
 
 [English version](https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-en/)

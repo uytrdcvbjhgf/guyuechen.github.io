@@ -37,7 +37,7 @@ publishResources = true
 | Place of birth | Urumqi, Xinjiang Uyghur Autonomous Region, China |
 | English | Able to lead technical development teams in English; overseas work experience |
 | Japanese | JLPT N3 equivalent (1 year of self-study); goal: communicate freely and express ideas at work within 2 years |
-| Email | [dingshiyu39@gmail.com](mailto:dingshiyu39@gmail.com) |
+| Email | [dingshiyu91@gmail.com](mailto:dingshiyu91@gmail.com) |
 | Telephone | [+81 80-2578-4709](tel:+818025784709) |
 
 [日本語版](https://guyuechen.icu/posts/others/ding-shiyu-self-recommendation-ja/)
