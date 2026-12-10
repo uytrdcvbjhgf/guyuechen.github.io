@@ -15,8 +15,6 @@ tags = ["java", "spring", "springboot", "nosql", "redis", "mongodb"]
 
 NoSQL（Not Only SQL）应运而生，代表了一类支持非关系结构的数据存储方式，包括键值型、文档型、列族型和图数据库等。
 
-
-
 ## 二、NoSQL 代表产品及应用场景
 
 | 类型     | 代表产品       | 适用场景                             |
@@ -27,8 +25,6 @@ NoSQL（Not Only SQL）应运而生，代表了一类支持非关系结构的数
 | 图数据库 | Neo4j, ArangoDB  | 社交图谱、推荐系统、路径搜索         |
 
 下文聚焦于 Spring Boot 项目中广泛使用的 Redis（键值型）与 MongoDB（文档型）。
-
-
 
 ## 三、NoSQL 使用注意事项
 
@@ -46,8 +42,6 @@ NoSQL（Not Only SQL）应运而生，代表了一类支持非关系结构的数
 - **索引策略**：不合理索引会导致性能急剧下降，应有选择性地创建索引。
 - **写入策略**：MongoDB 写入可以配置为确认/异步，需根据场景权衡可靠性与性能。
 - **分片机制**：海量数据场景下建议开启分片策略。
-
-
 
 ## 四、真实业务中的 NoSQL 最佳实践
 
@@ -72,8 +66,6 @@ NoSQL（Not Only SQL）应运而生，代表了一类支持非关系结构的数
 NoSQL 并非替代关系型数据库，而是作为其补充解决特定场景下的性能与灵活性问题。在 Spring Boot 项目中通过 Spring Data 的统一抽象可以轻松整合 MongoDB 与 Redis，提升开发效率。配合缓存注解与 Template 编程模型，更可快速落地高性能数据访问逻辑。
 
 开发者在实践中应深入理解每类 NoSQL 的特性，结合业务特点进行合理建模、索引优化与资源配置，才能发挥其最大价值。
-
-
 
 ## 五、动手实践
 
@@ -152,19 +144,19 @@ docker pull mongo
 
 > 运行实例
 
-==Linux== 环境的命令：
+**Linux** 环境的命令：
 
 ```sh
 docker run --name mongo -p 27017:27017 -v ~/docker-data/mongo:/data/db -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=admin -d mongo
 ```
 
-如果在 ==Windows== 上，我们需要修改后再执行，主要是修改 -v 后面的映射目录。理论上我们改成下面这样即可执行（需提前在 C 盘 dev 创建两层文件夹 docker-data 和 mongo）。
+如果在 **Windows** 上，我们需要修改后再执行，主要是修改 -v 后面的映射目录。理论上我们改成下面这样即可执行（需提前在 C 盘 dev 创建两层文件夹 docker-data 和 mongo）。
 
 ```sh
 docker run --name mongo -p 27017:27017 -v c:/dev/docker-data/mongo:/data/db -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=admin -d mongo
 ```
 
-然而，在 Windows 10 环境下这可能是一个巨坑，实际会 ==出现权限问题==，无法正常启动。
+然而，在 Windows 10 环境下这可能是一个巨坑，实际会 **出现权限问题**，无法正常启动。
 
 解决办法是，不使用具体的本地目录，而是用 Docker 的数据卷（Volume），可以理解为虚拟磁盘。
 
@@ -220,7 +212,7 @@ docker exec -it redis bash
 
 启动 redis 服务器，打开终端并输入命令 `redis-cli`，该命令会连接本地的 redis 服务。
 
-![image-20230716193931328](https://gyc-pic-for-typora.oss-cn-shanghai.aliyuncs.com/img_for_typora/image-20230716193931328.png)
+![在容器中用 redis-cli 连接 Redis，执行 PING 后返回 PONG](https://raw.githubusercontent.com/uytrdcvbjhgf/gallery/034efdde0e702b0ceca0f4ccafad4166476bbcdc/img/image-20230716193931328.png)
 
 如果需要在远程 redis 服务上执行命令，同样我们使用的也是 `redis-cli` 命令。
 
@@ -619,7 +611,7 @@ Hibernate:
 
 > 读写分离
 
-Lettuce 内置==支持读写分离==
+Lettuce 内置 **支持读写分离**
 
 - 只读主、只读从
 - 优先读主、优先读从
