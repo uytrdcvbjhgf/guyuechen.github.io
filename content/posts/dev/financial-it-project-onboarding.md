@@ -1,6 +1,6 @@
 +++
 title = '进入日本金融 IT 项目如何快速上手？'
-date = 2026-12-08T10:25:22+09:00
+date = 2026-12-11T09:29:35+09:00
 draft = false
 categories = ['career']
 tags = ['java', 'springboot']
