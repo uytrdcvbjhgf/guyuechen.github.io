@@ -1,6 +1,6 @@
 baseURL: "https://guyuechen.icu/" # 主站的 URL
 title: MyNote # 站点标题
-copyright: "[©2026 MyNote](https://guyuechen.icu/)" # 网站的版权声明，通常显示在页脚
+copyright: "© MyNote" # RSS 版权声明，页脚年份由页面单独生成
 theme: PaperMod # 主题
 languageCode: zh # 语言
 

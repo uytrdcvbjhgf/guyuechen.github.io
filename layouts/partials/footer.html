@@ -1,11 +1,13 @@
 {{- if not (.Param "hideFooter") }}
 <footer class="footer">
     {{- if not site.Params.footer.hideCopyright }}
-        {{- if site.Copyright }}
-        <span>{{ site.Copyright | markdownify }}</span>
-        {{- else }}
-        <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a></span>
-        {{- end }}
+        <span><a href="{{ "" | absLangURL }}">&copy;<time id="footer-year">{{ now.Year }}</time> {{ site.Title }}</a></span>
+        <script>
+            document.getElementById("footer-year").textContent = new Intl.DateTimeFormat("en", {
+                timeZone: "Asia/Tokyo",
+                year: "numeric"
+            }).format(new Date());
+        </script>
         {{- print " · "}}
     {{- end }}
 
