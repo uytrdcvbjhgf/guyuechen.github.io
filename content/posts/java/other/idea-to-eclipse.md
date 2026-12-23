@@ -1,5 +1,5 @@
 +++
-title = '用惯了 IntelliJ IDEA，只能用 Eclipse 时怎么快速上手？'
+title = '用惯了 IntelliJ IDEA，用 Eclipse 时怎么快速上手？'
 date = 2026-12-23T18:32:52+09:00
 draft = false
 categories = ['java']
