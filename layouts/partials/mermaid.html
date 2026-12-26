@@ -2,4 +2,4 @@
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js" data-no-instant></script>
 
 <!-- ✅ Mermaid 初始化逻辑（SPA 支持 + 主题适配） -->
-<script src="/js/mermaid-loader.js" defer></script>
+<script src="/js/mermaid-loader.js?v={{ readFile "static/js/mermaid-loader.js" | sha256 | first 12 }}" defer data-no-instant></script>

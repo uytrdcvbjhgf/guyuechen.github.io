@@ -8,4 +8,4 @@
 {{- /* Head custom content area end */ -}}
 
 <!-- Mermaid -->
-<link rel="stylesheet" href="/css/custom-mermaid.css">
+<link rel="stylesheet" href="/css/custom-mermaid.css?v={{ readFile "static/css/custom-mermaid.css" | sha256 | first 12 }}">

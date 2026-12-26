@@ -10,7 +10,6 @@
   <!-- ✅ 其他自定义脚本 -->
   <script src="/js/bgm-player.js" defer></script>
   <script src="/js/giscus-loader.js" defer></script>
-  <script src="/js/mermaid-loader.js" defer></script>
 
   <!-- ✅ 全局变量配置 -->
   <script>
@@ -29,7 +28,6 @@
       const theme = localStorage.getItem("pref-theme") || "{{ site.Params.defaultTheme }}";
       if (theme === "dark") {
         document.documentElement.classList.add("dark");
-        document.body.classList.add("dark");
       }
     })();
   </script>
@@ -111,7 +109,6 @@
 
           // ✅ 通知子模块
           window.setGiscusTheme?.();
-          window.initMermaid?.();
         });
         themeToggle.dataset.bound = "true";
       }
