@@ -33,34 +33,76 @@ public record Member(
 ) {}
 ```
 
-原来的处理分两步。第一个 `for` 循环把目标表里的会员按编号放进 Map，第二个循环遍历来源主档 `incoming`，逐条比对并写库。字段转换和业务判断封装在 `rules` 里。
+原来的 `MemberTasklet` 里有两张 Map。`incoming` 是今天收到的会员主档，`byNo` 是从目标表查出来的旧资料。两边都用会员编号做键。
+
+下文的业务类都放在同一个包里，省略包名和已有的 MyBatis 映射。`Change` 表示一条来源记录，`MemberRules` 封装字段转换和业务判断。先记住 `ProfileMapper` 的两个方法。
+
+| 方法 | 返回值 | 用途 |
+| --- | --- | --- |
+| `loadIncoming()` | `Map<String, Change>` | 按会员编号整理今天收到的资料 |
+| `allProfiles()` | `List<Member>` | 读取目标表里的所有会员 |
 
 ```java
-List<Member> profiles = mapper.allProfiles();
-Map<String, Member> byNo = new HashMap<>();
-for (Member member : profiles) {
-    byNo.put(member.memberNo().trim(), member);
-}
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-for (Map.Entry<String, Change> entry : incoming.entrySet()) {
-    String no = entry.getKey();
-    Change row = entry.getValue();
-    Member member = rules.toMember(row);
+import org.springframework.batch.core.StepContribution;
+import org.springframework.batch.core.scope.context.ChunkContext;
+import org.springframework.batch.core.step.tasklet.Tasklet;
+import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-    if (byNo.containsKey(no)) {
-        Member old = byNo.get(no);
-        if (row.closed() || rules.hasChanged(row, old)) {
-            mapper.update(member);
+@Component
+public class MemberTasklet implements Tasklet {
+    private final ProfileMapper mapper;
+    private final MemberRules rules;
+
+    @Autowired
+    public MemberTasklet(ProfileMapper mapper, MemberRules rules) {
+        this.mapper = mapper;
+        this.rules = rules;
+    }
+
+    @Override
+    public RepeatStatus execute(
+            StepContribution contribution,
+            ChunkContext context) {
+        Map<String, Change> incoming = mapper.loadIncoming();
+
+        // 先把目标表里的会员全部读出来
+        List<Member> profiles = mapper.allProfiles();
+        Map<String, Member> byNo = new HashMap<>();
+        for (Member member : profiles) {
+            byNo.put(member.memberNo().trim(), member);
         }
-    } else if (rules.fullSync() || !row.joinedOn().isBefore(rules.cutoff())) {
-        mapper.insert(member);
+
+        // 再逐条比对来源资料
+        for (Map.Entry<String, Change> entry : incoming.entrySet()) {
+            String no = entry.getKey();
+            Change row = entry.getValue();
+            Member member = rules.toMember(row);
+
+            if (byNo.containsKey(no)) {
+                Member old = byNo.get(no);
+                if (row.closed() || rules.hasChanged(row, old)) {
+                    mapper.update(member);
+                }
+            } else if (rules.fullSync()
+                    || !row.joinedOn().isBefore(rules.cutoff())) {
+                mapper.insert(member);
+            }
+        }
+
+        return RepeatStatus.FINISHED;
     }
 }
 ```
 
 查一次 Map 确实便宜。代价在前面，`mapper.allProfiles()` 的返回类型是 `List<Member>`。MyBatis 每映射完一行，就把对象放进结果列表。读到第 200 万行时，第 1 行的对象依然有引用，GC 也不能回收。
 
-我先只测这段代码读取 **目标表** 的开销，暂时不加载来源数据。在 `-Xmx128m` 下，全量查询还没返回就耗尽了堆。为了看清后面的内存变化，我把上限调到 `-Xmx3g`，在每个阶段保留相关引用，触发 Full GC 后读取堆使用量。
+我先跳过 `loadIncoming()`，单独测量 **目标表** 的读取开销。在 `-Xmx128m` 下，`mapper.allProfiles()` 还没返回就耗尽了堆。我把上限调到 `-Xmx3g`，在每个阶段保留相关引用，触发 Full GC 后读取堆使用量。
 
 | 采样位置 | GC 后已用堆 | 较上一步增加 |
 | --- | ---: | ---: |
@@ -78,144 +120,82 @@ for (Map.Entry<String, Change> entry : incoming.entrySet()) {
 
 ## 在 Tasklet 里手动分批
 
-把输入缩小到 1,001 条，分批逻辑就很好验证了。前两批各处理 500 条，最后一批只处理 1 条。
+先假设今天收到的主档只有 1,001 条，目标表却有 200 万条。改动最少的办法，就是保留 `mapper.loadIncoming()` 和原来的 `incoming.entrySet()` 循环，删掉 `mapper.allProfiles()`。
 
-要控制堆占用，两边的数据都得分批处理。来源端按需读取会员，目标端只查当前这一批的旧值。这样处理到第 501 条时，前 500 条的比对结果就可以释放了。如果还保留着全量的 `incoming`，只把目标表改成分批查询，来源端的内存开销仍然存在。
+以前进入循环之前，200 万位会员的旧资料就得全部准备好。现在循环每收集 500 位会员，才去查这 500 个编号对应的旧资料。最后剩下的 1 条单独处理。
 
-下面用 `MemberSource.openAfter(last)` 表示从指定会员编号之后按需读取，空字符串表示从头开始。实验底层用 MyBatis 按编号分段取数。两种写法共用同一份固定快照，会员编号已规范化、唯一且排序稳定。直接对全量 List 调用 `iterator()` 仍然会保留整张列表。
+### 保留原来的循环
 
-```java
-private static final int BATCH_SIZE = 500;
+还是改原来的 `MemberTasklet.java`，Step 配置和构造器都保持不变。顺着原来的 `for` 循环往下看，改动集中在三个地方。
 
-@Override
-public RepeatStatus execute(
-        StepContribution contribution,
-        ChunkContext context) {
-    Iterator<Change> input = source.openAfter("");
-    List<Change> batch = new ArrayList<>(BATCH_SIZE);
-
-    while (input.hasNext()) {
-        batch.add(input.next());
-
-        if (batch.size() == BATCH_SIZE) {
-            writeBatch(batch);
-            batch.clear();
-        }
-    }
-
-    if (!batch.isEmpty()) {
-        writeBatch(batch);
-    }
-
-    return RepeatStatus.FINISHED;
-}
-```
-
-我会特意给最后那个 `if` 写一个测试。拿 1,000 条数据跑，少了这几行也能通过。换成 1,001 条，最后一位会员就被漏掉了。
-
-`writeBatch` 同步完成这一批的比对和写入，返回后才能安全地清空列表。保留 Tasklet 时，它可以是类里的私有方法。后面改成 Chunk 时，我把这个方法搬进了独立的 Writer，具体实现放在下面。
-
-这种改法保留了原来的事务边界。[TaskletStep](https://docs.spring.io/spring-batch/reference/5.2/step/tasklet.html) 会把每次 `execute()` 调用包在事务里。这里所有批次都在同一次调用中执行。只要写入都参与这个事务，运行时异常向外抛出时就能整轮回滚。
-
-**每处理 500 条清空一次列表，和每 500 条提交一次事务，是两件事。** 如果业务要求整批生效，这段循环很合适。写入量大时，还要关注长事务持有锁的时间和回滚开销。
-
-## 改用 Chunk，把读取和写入分开
-
-换成 [Chunk](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) 后，可以从 Step 配置里直接看出谁来读、凑够多少条提交一次、谁来写。
+- `execute()` 每收集 500 条记录，调用一次 `processBatch()`。
+- `loadExisting()` 通过新增的 `mapper.findByNos(nos)` 只取当前这批会员的旧资料。
+- `saveMember()` 保留原来循环里的新增和更新条件。
 
 ```java
-@Bean
-Step syncMembers(
-        JobRepository repository,
-        PlatformTransactionManager tx,
-        MemberReader reader,
-        MemberWriter writer) {
-    return new StepBuilder("syncMembers", repository)
-        .<Change, Change>chunk(500, tx)
-        .reader(reader)
-        .writer(writer)
-        .build();
-}
-```
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-Reader 每次交出一条数据。Spring Batch 收集到 500 条，就调用一次 Writer，写入成功后提交事务。读到末尾时，即使只剩一条，也会交给 Writer。
+import org.springframework.batch.core.StepContribution;
+import org.springframework.batch.core.scope.context.ChunkContext;
+import org.springframework.batch.core.step.tasklet.Tasklet;
+import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-### MemberReader 负责读取和保存进度
-
-```java
 @Component
-@StepScope
-public class MemberReader implements ItemStreamReader<Change> {
-    private static final String KEY = "member.last";
+public class MemberTasklet implements Tasklet {
+    private static final int BATCH_SIZE = 500;
 
-    private final MemberSource source;
-    private Iterator<Change> input;
-    private String last;
-
-    public MemberReader(MemberSource source) {
-        this.source = source;
-    }
-
-    @Override
-    public void open(ExecutionContext context) {
-        last = context.getString(KEY, "");
-        input = source.openAfter(last);
-    }
-
-    @Override
-    public Change read() {
-        if (!input.hasNext()) {
-            return null;
-        }
-
-        Change row = input.next();
-        last = row.memberNo();
-        return row;
-    }
-
-    @Override
-    public void update(ExecutionContext context) {
-        context.putString(KEY, last);
-    }
-
-    @Override
-    public void close() {
-        input = Collections.emptyIterator();
-    }
-}
-```
-
-这里用 [ItemStreamReader](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-stream.html) 保存进度。`last` 只跟着 `read()` 实际交出的会员编号前进。提交时，框架会把进度持久化，重启时 `open()` 就能从上次成功的位置继续。
-
-举个例子。假设数据源已经预读了 500 条，Step 每 200 条提交一次。第一次提交时应该保存第 200 条的编号。如果记下的是第 500 条，重启时就可能漏掉中间的 300 条。
-
-### MemberWriter 负责比对、新增和更新
-
-把比对逻辑放在 Writer 里有个直接的好处。Writer 拿到整批会员编号，可以一次查回所有旧值。如果在 `ItemProcessor` 里逐条查询，同一批就可能发出 500 次查询。
-
-```java
-@Component
-public class MemberWriter implements ItemWriter<Change> {
     private final ProfileMapper mapper;
     private final MemberRules rules;
 
-    public MemberWriter(ProfileMapper mapper, MemberRules rules) {
+    @Autowired
+    public MemberTasklet(ProfileMapper mapper, MemberRules rules) {
         this.mapper = mapper;
         this.rules = rules;
     }
 
     @Override
-    public void write(Chunk<? extends Change> chunk) {
-        writeBatch(chunk.getItems());
-    }
+    public RepeatStatus execute(
+            StepContribution contribution,
+            ChunkContext context) {
+        Map<String, Change> incoming = mapper.loadIncoming();
+        List<Change> batch = new ArrayList<>(BATCH_SIZE);
 
-    private void writeBatch(List<? extends Change> rows) {
-        if (rows.isEmpty()) {
-            return;
+        for (Map.Entry<String, Change> entry : incoming.entrySet()) {
+            batch.add(entry.getValue());
+
+            if (batch.size() == BATCH_SIZE) {
+                processBatch(batch);
+                batch.clear();
+            }
         }
 
-        List<String> nos = new ArrayList<>(rows.size());
-        for (Change row : rows) {
+        // 最后不足 500 条的部分也要处理
+        if (!batch.isEmpty()) {
+            processBatch(batch);
+        }
+
+        return RepeatStatus.FINISHED;
+    }
+
+    private void processBatch(List<Change> batch) {
+        Map<String, Existing> byNo = loadExisting(batch);
+
+        for (Change row : batch) {
+            Existing old = byNo.get(row.memberNo());
+            saveMember(row, old);
+        }
+
+        mapper.flush();
+    }
+
+    private Map<String, Existing> loadExisting(List<Change> batch) {
+        List<String> nos = new ArrayList<>(batch.size());
+        for (Change row : batch) {
             nos.add(row.memberNo());
         }
 
@@ -223,26 +203,278 @@ public class MemberWriter implements ItemWriter<Change> {
         for (Existing old : mapper.findByNos(nos)) {
             byNo.put(old.memberNo().trim(), old);
         }
+        return byNo;
+    }
 
-        for (Change row : rows) {
-            Existing old = byNo.get(row.memberNo());
-
-            if (old == null) {
-                if (rules.fullSync()
-                        || !row.joinedOn().isBefore(rules.cutoff())) {
-                    mapper.insert(rules.toMember(row));
-                }
-            } else if (row.closed() || rules.hasChanged(row, old)) {
-                mapper.update(rules.toMember(row));
+    private void saveMember(Change row, Existing old) {
+        if (old == null) {
+            if (rules.fullSync()
+                    || !row.joinedOn().isBefore(rules.cutoff())) {
+                mapper.insert(rules.toMember(row));
             }
+        } else if (row.closed() || rules.hasChanged(row, old)) {
+            mapper.update(rules.toMember(row));
         }
-
-        mapper.flush();
     }
 }
 ```
 
-这里的 `Existing` 只保留会员编号和比对用的四个字段。`MemberRules` 封装同步模式、截止日期、字段比较和实体转换。与原来的循环相比，这里还推迟了 `toMember` 的调用。只有确定要新增或更新时，才创建完整的会员对象和审计字段。
+这里假设会员编号已经统一格式，`entry.getKey()` 和 `row.memberNo()` 相同。`Existing` 只带回编号、门店、顾问、显示名和停用状态。`rules.hasChanged()` 比较后四项。确定需要写库时，再调用 `rules.toMember()` 创建完整的会员对象。
+
+以刚才的 1,001 条为例，`processBatch()` 会收到三次调用。
+
+| 循环走到哪里 | 本次传给 `processBatch()` 的记录 | 返回后做什么 |
+| --- | ---: | --- |
+| 第 500 条 | 500 条 | 清空 `batch`，继续收集 |
+| 第 1,000 条 | 500 条 | 清空 `batch`，继续收集 |
+| 循环结束 | 1 条 | 处理完毕，返回 `FINISHED` |
+
+拿 1,000 条数据做测试，很容易把最后那个 `if` 漏掉。我会再补一个 1,001 条的用例，明确检查最后一位会员有没有被写入。
+
+### 如果来源主档也有 200 万条呢？
+
+要注意 `batch.clear()` 清掉的是这 500 条引用。**原来的 `incoming` 还在。** 上面的最小改动解决了目标表全量加载的问题，适合来源数据能放进内存的场景。
+
+如果来源也有 200 万条，可以让 Mapper 每次直接返回一批来源记录。下面只替换同一个类里的 `execute()`，三个私有方法继续复用。
+
+```java
+import java.util.List;
+
+import org.springframework.batch.core.StepContribution;
+import org.springframework.batch.core.scope.context.ChunkContext;
+import org.springframework.batch.core.step.tasklet.Tasklet;
+import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.stereotype.Component;
+
+@Component
+public class MemberTasklet implements Tasklet {
+    // ... 保留原来的字段、构造器和三个私有方法
+
+    @Override
+    public RepeatStatus execute(
+            StepContribution contribution,
+            ChunkContext context) {
+        String lastNo = "";
+
+        while (true) {
+            List<Change> batch = mapper.readNext(lastNo, BATCH_SIZE);
+            if (batch.isEmpty()) {
+                return RepeatStatus.FINISHED;
+            }
+
+            processBatch(batch);
+            lastNo = batch.get(batch.size() - 1).memberNo();
+        }
+    }
+}
+```
+
+`readNext(lastNo, 500)` 是这里约定的 MyBatis 方法。第一次传空字符串，从头取最多 500 条。假如这批最后一位会员的编号是 `00000500`，下次就从大于这个编号的第一条开始。读不到数据时返回空列表。整个任务使用同一份固定的主档，会员编号唯一且顺序稳定。
+
+**每批处理 500 条，和每批提交一次事务，是两件事。** [TaskletStep](https://docs.spring.io/spring-batch/reference/5.2/step/tasklet.html) 会把一次 `execute()` 调用包在事务里。这两个写法都在一次调用里处理完全部数据。只要写入都参与这个事务，运行时异常向外抛出时就能整轮回滚。
+
+## 改用 Chunk，把读取和写入分开
+
+手动分批时，`execute()` 要自己管理每批数据的读取和处理。换成 [Chunk](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) 后，把这部分交给 Spring Batch。原来的逻辑可以按下面的方式搬过去。
+
+| 原来在 Tasklet 里的代码 | 改用 Chunk 后放在哪里 |
+| --- | --- |
+| 从主档取数据，记住读到了哪位会员 | `MemberReader` |
+| 凑满 500 条，处理最后不足 500 条的部分 | `Step` 的 `chunk(500, tx)` |
+| 查旧值、判断新增或更新、执行批量写入 | `MemberWriter` |
+
+### Spring 怎么把 Reader 和 Writer 接到 Step 上？
+
+先看 `MemberJobConfig.java`。假设项目已经启用 Spring Batch，MyBatis 的 `ProfileMapper` 和已有的 `MemberRules` 都是 Spring Bean，下面三个类也在组件扫描范围内。
+
+```java
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.Step;
+import org.springframework.batch.core.job.builder.JobBuilder;
+import org.springframework.batch.core.repository.JobRepository;
+import org.springframework.batch.core.step.builder.StepBuilder;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.transaction.PlatformTransactionManager;
+
+@Configuration
+public class MemberJobConfig {
+    private final MemberReader reader;
+    private final MemberWriter writer;
+
+    @Autowired
+    public MemberJobConfig(MemberReader reader, MemberWriter writer) {
+        this.reader = reader;
+        this.writer = writer;
+    }
+
+    @Bean
+    public Step syncMembers(
+            JobRepository repository,
+            PlatformTransactionManager tx) {
+        return new StepBuilder("syncMembers", repository)
+            .<Change, Change>chunk(500, tx)
+            .reader(reader)
+            .writer(writer)
+            .build();
+    }
+
+    @Bean
+    public Job memberJob(
+            JobRepository repository,
+            @Qualifier("syncMembers") Step step) {
+        return new JobBuilder("memberJob", repository)
+            .start(step)
+            .build();
+    }
+}
+```
+
+Spring 扫描到下面两个类的 `@Component`，注册 `MemberReader` 和 `MemberWriter`。创建 `MemberJobConfig` 时，它会调用标有 `@Autowired` 的构造器，把这两个 Bean 传进来。`.reader(reader)` 和 `.writer(writer)` 再把它们交给同一个 Step。
+
+这里特意写出了 `@Autowired`。一个类只有一个构造器时，Spring 也能自动注入。`@Bean` 方法上的 `repository`、`tx` 和 `step` 参数同样由容器提供。已有 Job 的项目可以沿用原来的 Job，只替换对应的 Step。
+
+### MemberReader 负责读取和保存进度
+
+下面是 `MemberReader.java`。它继续调用 Tasklet 用过的 `mapper.readNext()`。区别在于，Tasklet 直接把一批交给 `processBatch()`，Reader 则在每次 `read()` 时只交出一位会员。
+
+```java
+import java.util.List;
+
+import org.springframework.batch.core.configuration.annotation.StepScope;
+import org.springframework.batch.item.ExecutionContext;
+import org.springframework.batch.item.ItemStreamReader;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+@StepScope
+public class MemberReader implements ItemStreamReader<Change> {
+    private static final int READ_SIZE = 500;
+    private static final String KEY = "member.lastNo";
+
+    private final ProfileMapper mapper;
+    private List<Change> buffer = List.of();
+    private int index;
+    private String lastNo;
+
+    @Autowired
+    public MemberReader(ProfileMapper mapper) {
+        this.mapper = mapper;
+    }
+
+    @Override
+    public void open(ExecutionContext context) {
+        lastNo = context.getString(KEY, "");
+        buffer = List.of();
+        index = 0;
+    }
+
+    @Override
+    public Change read() {
+        if (index == buffer.size()) {
+            buffer = mapper.readNext(lastNo, READ_SIZE);
+            index = 0;
+            if (buffer.isEmpty()) {
+                return null;
+            }
+        }
+
+        Change row = buffer.get(index);
+        index++;
+        lastNo = row.memberNo();
+        return row;
+    }
+
+    @Override
+    public void update(ExecutionContext context) {
+        context.putString(KEY, lastNo);
+    }
+
+    @Override
+    public void close() {
+        buffer = List.of();
+    }
+}
+```
+
+`buffer` 存当前取回的一批资料，`index` 指向下一条要交出的记录。`read()` 返回 `null` 时，Spring Batch 就知道输入已经读完。
+
+Reader 有自己的读取位置，所以加了 `@StepScope`。配置类里拿到的是代理，实际 Reader 实例按每次 Step 执行创建。通过 [ItemStreamReader](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-stream.html) 的 `update()` 和 `open()`，框架能在提交时保存位置，重启时再恢复。
+
+这里的两个 500 可以不同。假如 Reader 一次取回 500 条，Step 每 200 条提交一次，第一次提交时就应该保存第 200 条的编号。如果提前记下第 500 条，重启时可能漏掉中间的 300 条。
+
+### MemberWriter 负责比对、新增和更新
+
+最后看 `MemberWriter.java`。`write()` 接到的 `chunk.getItems()` 就相当于原来传给 `processBatch()` 的列表。旧值查询和新增、更新的判断都可以沿用。
+
+```java
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.batch.item.Chunk;
+import org.springframework.batch.item.ItemWriter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+public class MemberWriter implements ItemWriter<Change> {
+    private final ProfileMapper mapper;
+    private final MemberRules rules;
+
+    @Autowired
+    public MemberWriter(ProfileMapper mapper, MemberRules rules) {
+        this.mapper = mapper;
+        this.rules = rules;
+    }
+
+    @Override
+    public void write(Chunk<? extends Change> chunk) {
+        if (chunk.isEmpty()) {
+            return;
+        }
+
+        Map<String, Existing> byNo = loadExisting(chunk.getItems());
+
+        for (Change row : chunk) {
+            Existing old = byNo.get(row.memberNo());
+            saveMember(row, old);
+        }
+
+        mapper.flush();
+    }
+
+    private Map<String, Existing> loadExisting(List<? extends Change> batch) {
+        List<String> nos = new ArrayList<>(batch.size());
+        for (Change row : batch) {
+            nos.add(row.memberNo());
+        }
+
+        Map<String, Existing> byNo = new HashMap<>();
+        for (Existing old : mapper.findByNos(nos)) {
+            byNo.put(old.memberNo().trim(), old);
+        }
+        return byNo;
+    }
+
+    private void saveMember(Change row, Existing old) {
+        if (old == null) {
+            if (rules.fullSync()
+                    || !row.joinedOn().isBefore(rules.cutoff())) {
+                mapper.insert(rules.toMember(row));
+            }
+        } else if (row.closed() || rules.hasChanged(row, old)) {
+            mapper.update(rules.toMember(row));
+        }
+    }
+}
+```
+
+我把查旧值的动作留在 Writer 里，因为它已经拿到了整批会员编号，一次就能查全。如果放到 `ItemProcessor` 里逐条查，同一批就可能发出 500 次查询。Writer 的 `byNo` 是局部变量，写完这一批就不再持有它，也不需要像 Reader 那样保存进度。
 
 | 目标表中的会员 | 来源资料 | Writer 的处理 |
 | --- | --- | --- |
@@ -260,7 +492,9 @@ public class MemberWriter implements ItemWriter<Change> {
 
 ## 200 万条数据，实际跑下来差多少
 
-下面保留了原始对照实验的测量结果。实验程序和文中示例用的是同一套批量比对规则。为方便阅读，示例用普通循环构建 Map，把读取封装成迭代器，并将 Chunk 的写入逻辑抽成了独立的 Writer。
+**表里的 Tasklet 使用了来源也分批读取的写法。** 如果保留最初的 `mapper.loadIncoming()`，堆里还会保留整个来源 Map，不能直接套用下面的堆占用数据。
+
+以下是原始对照实验的测量结果。实验使用相同的批量比对逻辑，直接在测试程序中组装 Step。上面的示例补全了 Spring 注入和类结构，便于对照已有项目。
 
 测试使用 Java 21、Spring Batch 5.2.2、MyBatis 3.5.19、MyBatis-Spring 3.0.4 和嵌入式 H2 2.3.232 文件数据库。两种方案都是单线程，来源表和目标表各 200 万行，前 1,001 行的显示名发生变化。两边都要读完 4,000 批，最终各更新 1,001 行。
 
